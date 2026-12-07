@@ -477,3 +477,5 @@ body.no-nav .app{padding-bottom:104px}
 
 .more-link{display:block;text-align:center;margin:8px 0 12px;font-size:10.5px;color:#8A8883;letter-spacing:-.01em}
 .more-link u{text-decoration-color:rgba(210,178,118,.5);text-underline-offset:3px}
+button{-webkit-appearance:none;appearance:none;background:none;border:0;font:inherit;color:inherit}
+.seg-btn,.back,.close{-webkit-appearance:none;appearance:none}
