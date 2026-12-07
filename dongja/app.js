@@ -624,7 +624,9 @@
         <div class="ci-body">
           <strong>${escapeHtml(c.name)} · ${escapeHtml(c.menu)}</strong>
           <span>${escapeHtml(c.day)}일주 · ${escapeHtml(c.date)}</span>
+          <em>${(c.keywords || []).map(escapeHtml).join(' · ')}</em>
         </div>
+        <span class="ci-go">보기</span>
       </div>`).join('');
     $$('.charm-item', wrap).forEach(el => {
       el.addEventListener('click', () => {
