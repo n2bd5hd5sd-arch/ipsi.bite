@@ -321,7 +321,7 @@
       btn.addEventListener('click', () => {
         $$(sel + ' .seg-btn').forEach(b => b.classList.remove('is-on'));
         btn.classList.add('is-on');
-        onPick(btn);
+        if (onPick) onPick(btn);
       });
     });
   }
@@ -1178,6 +1178,9 @@
 
     ['A', 'B'].forEach(k => {
       fillDateSelects($('#c' + k + 'Year'), $('#c' + k + 'Month'), $('#c' + k + 'Day'));
+      // 성별·양음력 토글 (이 바인딩이 없으면 버튼이 눌려도 상태가 안 바뀐다)
+      bindSeg('#c' + k + 'Gender');
+      bindSeg('#c' + k + 'Calendar');
     });
 
     bindSeg('#cMode', btn => {
