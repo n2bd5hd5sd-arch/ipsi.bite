@@ -442,9 +442,10 @@
     const loveCh = $('#loveChapter');
     if (R.loveSpice) {
       loveCh.hidden = false;
-      $('#loveSpice').innerHTML = R.loveSpice.spicy.map(t => `<p>${tone2(t)}</p>`).join('')
+      const LN = t => tone2(fixParticles(t, [R.name]));
+      $('#loveSpice').innerHTML = R.loveSpice.spicy.map(t => `<p>${LN(t)}</p>`).join('')
         + `<p class="risk-note">바람 위험도 <b>${R.loveSpice.risk.cheat}%</b> · 집착 위험도 <b>${R.loveSpice.risk.cling}%</b></p>`
-        + R.loveSpice.warm.map(t => `<p class="warm-note">${tone2(t)}</p>`).join('');
+        + R.loveSpice.warm.map(t => `<p class="warm-note">${LN(t)}</p>`).join('');
     } else {
       loveCh.hidden = true;
     }
@@ -930,6 +931,30 @@
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
   const fillTpl = (s, c) => s.replace(/\{(\w+)\}/g, (m, k) => (c[k] !== undefined ? c[k] : m));
 
+  /* 받침에 맞춰 조사를 붙인다: 홍길동은 / 김철수는 */
+  const hasBatchim = w => {
+    if (!w) return false;
+    const c = w.charCodeAt(w.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  };
+  const J = (w, withB, noB) => w + (hasBatchim(w) ? withB : noB);
+  function fixParticles(text, names) {
+    let out = text;
+    (names || []).forEach(n => {
+      if (!n) return;
+      const esc = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const b = hasBatchim(n);
+      out = out
+        .replace(new RegExp(esc + '는', 'g'), n + (b ? '은' : '는'))
+        .replace(new RegExp(esc + '가', 'g'), n + (b ? '이' : '가'))
+        .replace(new RegExp(esc + '를', 'g'), n + (b ? '을' : '를'))
+        .replace(new RegExp(esc + '와', 'g'), n + (b ? '과' : '와'))
+        .replace(new RegExp(esc + '야', 'g'), n + (b ? '아' : '야'));
+    });
+    return out;
+  }
+
   /* ---------------- 궁합 분석 (실제 계산) ---------------- */
   function analyzeCompat(A, B) {
     const ga = A.saju.dayHanja[0], gb = B.saju.dayHanja[0];
@@ -1261,18 +1286,20 @@
 
   function riskFor(P, f) {
     const isM = P.gender === 'm';
-    let cheat = 12;
+    let cheat = 28;
     if (isM && f.jaeda) cheat += 26;
-    if (isM && f.pyeonJae && !f.jeongJae) cheat += 10;
-    if (isM && f.mujae) cheat += 8;
-    if (!isM && f.gwansal) cheat += 22;
-    if (!isM && f.pyeonGwanCnt >= 2) cheat += 10;
-    if (!isM && f.mugwan) cheat += 6;
-    if (f.dowa) cheat += 14;
-    if (f.heavy.includes('화')) cheat += 10;
-    if (f.heavy.includes('수')) cheat += 8;
-    if (f.yeokma) cheat += 6;
-    let cling = 14;
+    if (isM && f.pyeonJae && !f.jeongJae) cheat += 9;
+    if (isM && f.mujae) cheat += 9;
+    if (!isM && f.gwansal) cheat += 24;
+    if (!isM && f.pyeonGwanCnt >= 2) cheat += 11;
+    if (!isM && f.mugwan) cheat += 7;
+    if (f.dowa) cheat += 15;
+    if (f.heavy.includes('화')) cheat += 11;
+    if (f.heavy.includes('목')) cheat += 4;
+    if (f.heavy.includes('수')) cheat += 9;
+    if (f.yeokma) cheat += 7;
+    if (f.sikHeavy) cheat += 5;
+    let cling = 20;
     if (f.heavy.includes('토')) cling += 20;
     if (f.heavy.includes('수')) cling += 10;
     if (f.heavy.includes('금')) cling += 6;
@@ -1373,13 +1400,17 @@
   }
 
   /* 팩폭 뒤에 감싸주는 한 마디 (좋은 말) */
-  const GOOD_LINE = {
-    목: '미루지 않는 추진력이야. 네가 “해보자” 하면 진짜 해. 그게 사람을 끌어.',
-    화: '분위기를 살리는 힘이야. 네가 있으면 자리가 안 죽어. 그건 타고난 재능이야.',
-    토: '한 번 맡으면 끝까지 가. 이 사주 옆에 있으면 이상하게 안심이 돼.',
-    금: '선이 깔끔해. 사람을 오래 괴롭히지 않아. 그게 제일 어른스러운 거야.',
-    수: '사람 마음을 읽어. 말 안 해도 알아채는 게 이 사주야. 그래서 곁에 두고 싶어져.'
+  const GOOD_CORE = {
+    목: { core: '미루지 않는 추진력', sub: '네가 “해보자” 하면 진짜 해. 그게 사람을 끌어.' },
+    화: { core: '분위기를 살리는 힘', sub: '네가 있으면 자리가 안 죽어. 그건 타고난 재능이야.' },
+    토: { core: '끝까지 가는 책임감', sub: '이 사주 옆에 있으면 이상하게 안심이 돼.' },
+    금: { core: '깔끔한 선', sub: '사람을 오래 괴롭히지 않아. 그게 제일 어른스러운 거야.' },
+    수: { core: '사람 마음을 읽는 눈', sub: '말 안 해도 알아채는 게 이 사주야. 그래서 곁에 두고 싶어져.' }
   };
+  function goodCore(P, f, alt) {
+    const el = (alt !== undefined ? f.heavy[alt] : f.heavy[0]) || STEM_EL[P.saju.dayHanja[0]];
+    return GOOD_CORE[el] || GOOD_CORE[STEM_EL[P.saju.dayHanja[0]]];
+  }
   function goodLine(P, f, mode) {
     const N = P.name;
     const isM = P.gender === 'm';
@@ -1391,12 +1422,12 @@
     if (f.inHeavy) strengths.push('쉽게 흔들리지 않는 중심');
     if (f.jaeda) strengths.push('돈 버는 감각');
     if (f.gwansal) strengths.push('책임지는 힘');
-    const core = GOOD_LINE[f.heavy[0] || STEM_EL[P.saju.dayHanja[0]]] || GOOD_LINE[STEM_EL[P.saju.dayHanja[0]]];
+    const g = goodCore(P, f);
     const extra = strengths.length ? ` 거기에 ${strengths.slice(0, 2).join(', ')}까지 있으니까, 솔직히 반할 만해.` : '';
     if (mode === 'lover') {
-      return `근데 좋은 말도 할게. ${N}는 ${core}${extra} 이 사주는 사람을 오래 붙잡는 힘이 있어. 문제는 그 힘을 ${isM ? '자기 편하게만' : '확인받는 데만'} 쓴다는 거야.`;
+      return `근데 좋은 말도 할게. ${J(N, '은', '는')} ${g.core}${J(g.core, '이야', '야')}. ${g.sub}${extra} 이 사주는 사람을 오래 붙잡는 힘이 있어. 문제는 그 힘을 ${isM ? '자기 편하게만' : '확인받는 데만'} 쓴다는 거야.`;
     }
-    return `좋은 말도 해야지. ${N}는 ${core}${extra} 그래서 네가 이 사람을 못 끊는 거야. 나쁜 사람이면 끊었지.`;
+    return `좋은 말도 해야지. ${J(N, '은', '는')} ${g.core}${J(g.core, '이야', '야')}. ${g.sub}${extra} 그래서 네가 이 사람을 못 끊는 거야. 나쁜 사람이면 끊었지.`;
   }
 
   /* 성욕 · 스킨십 · 속궁합 기질 */
@@ -1418,7 +1449,7 @@
     const bothDry = A.saju.lacking.includes('수') && B.saju.lacking.includes('수');
     if (bothHot) return `속궁합은 <em>불꽃형</em>이야. 둘 다 뜨거워서 붙는 건 빠른데, 꺼지는 것도 빨라. 그래서 자주 짧게보다, 드물게 길게가 이 조합에 맞아. 서두르면 한 명만 만족하고 끝나.`;
     if (anyWater && anyEarth) return `속궁합은 <em>느린 불꽃형</em>. 한 명은 천천히, 한 명은 급해. 첫 과제는 속도 맞추기야. 말로 물어봐. 눈치로 하다가 서운함만 쌓여.`;
-    if (anyWater) return `속궁합은 <em>깊은 물형</em>. 겉으론 조용한데 둘만 있으면 다르지? 이 조합은 말보다 스킨십이 먼저야. 그래서 싸워도 금방 붙어.`;
+    if (anyWater) return `속궁합은 <em>깊은 물형</em>. 겉으론 조용한데 둘만 있으면 다르지? 이 조합은 말보다 스킨십이 먼저야. 다만 그게 애정인 줄 알고 대화를 건너뛰면 서운함이 쌓여.`;
     if (bothDry) return `속궁합은 <em>건조한 편</em>이야. 둘 다 표현이 적어서 상대가 “나 싫은가” 생각해. 말로 확인해야 해. 스킨십보다 대화가 먼저인 조합이야.`;
     return `속궁합은 <em>무난한 편</em>인데, 둘 다 먼저 말 안 해. 그래서 오해가 쌓여. “하고 싶을 때 말해” 이 한마디가 이 조합을 살려.`;
   }
@@ -1631,7 +1662,7 @@
 
       fight.push(cheatSpice(A, fA, rA));
       fight.push(cheatSpice(B, fB, rB));
-      fight.push(`바람 위험도는 ${A.name} <em>${rA.cheat}%</em>, ${B.name} <em>${rB.cheat}%</em>. 높은 쪽은 ${Acheat.name}야. 이 사람 폰을 뒤지면 네가 더 아플 거야. 뒤지지 말고, 대신 ${Bcheat.name}가 먼저 선을 그어. 밤 연락, 술자리, 이성 친구 — 이 셋은 서로 공개해.`);
+      fight.push(`바람 위험도는 ${A.name} <em>${rA.cheat}%</em>, ${B.name} <em>${rB.cheat}%</em>. 높은 쪽은 ${Acheat.name}. 이 사람 폰을 뒤지면 네가 더 아플 거야. 뒤지지 말고, 대신 ${Bcheat.name}가 먼저 선을 그어. 밤 연락, 술자리, 이성 친구 — 이 셋은 서로 공개해.`);
 
       const clingCand = rA.cling >= rB.cling ? [A, fA, rA] : [B, fB, rB];
       const [CP, cf, cr] = clingCand;
@@ -1644,7 +1675,10 @@
       }
       fight.push(`집착 위험도 ${CP.name} <em>${cr.cling}%</em>. 이 수치가 70을 넘으면 “어디야” 대신 “보고 싶어”라고 해. 같은 뜻인데 결과가 완전히 달라.`);
       fight.push(bedPair(A, fA, B, fB, an));
-      fight.push(`좋은 말로 마무리할게. 이 조합은 ${A.name}의 ${GOOD_LINE[fA.heavy[0] || STEM_EL[A.saju.dayHanja[0]]].split('.')[0]}와 ${B.name}의 ${GOOD_LINE[fB.heavy[0] || STEM_EL[B.saju.dayHanja[0]]].split('.')[0]}가 만난 거야. 서로한테 없는 걸 갖고 있어서, 잘만 쓰면 진짜 오래 가.`);
+      const coreA = goodCore(A, fA).core, coreB = goodCore(B, fB, 1).core;
+      const cA2 = coreA === coreB ? goodCore(A, fA, 1).core : coreA;
+      const cB2 = coreA === coreB ? goodCore(B, fB, 0).core : coreB;
+      fight.push(`좋은 말로 마무리할게. 이 조합은 ${A.name}의 ${cA2}${J(cA2, '과', '와')} ${B.name}의 ${cB2}${J(cB2, '이', '가')} 만난 거야. 서로한테 없는 걸 갖고 있어서, 잘만 쓰면 진짜 오래 가.`);
 
       /* CH.5 — 오래 가는 비결 */
       const keep = [];
@@ -1721,7 +1755,9 @@
       `<span><b>신뢰</b>비밀 ${an.secretTrust}%</span>`
     ].join('');
 
-    $('#cch1').innerHTML = R.ch1.map(t => `<p>${tone2(t)}</p>`).join('');
+    const nm = [R.A.name, R.B.name];
+    const P2 = t => tone2(fixParticles(t, nm));
+    $('#cch1').innerHTML = R.ch1.map(t => `<p>${P2(t)}</p>`).join('');
 
     $('#pillarPair').innerHTML = `
       <div class="pp"><span class="pp-name">${escapeHtml(R.A.name)}</span><span class="pp-pillar">${an.ga}${an.za}</span><span class="pp-el">${STEM_EL[an.ga]} · ${BRANCH_EL[an.za]}</span></div>
@@ -1765,9 +1801,9 @@
     $('#cch3Title').textContent = R.t3;
     $('#cch4Title').textContent = R.t4;
     $('#cch5Title').textContent = R.t5;
-    $('#cch3').innerHTML = R.ch3.map(t => `<p>${tone2(t)}</p>`).join('');
-    $('#cch4').innerHTML = R.ch4.map(t => `<p>${tone2(t)}</p>`).join('');
-    $('#cch5').innerHTML = R.ch5.map(t => `<p>${tone2(t)}</p>`).join('');
+    $('#cch3').innerHTML = R.ch3.map(t => `<p>${P2(t)}</p>`).join('');
+    $('#cch4').innerHTML = R.ch4.map(t => `<p>${P2(t)}</p>`).join('');
+    $('#cch5').innerHTML = R.ch5.map(t => `<p>${P2(t)}</p>`).join('');
 
     drawCompatCharm(R);
   }
