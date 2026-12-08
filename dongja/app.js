@@ -427,7 +427,7 @@
       </div>`;
     }).join('');
     const lackTxt = p.lacking.length
-      ? `${p.lacking.join('·')} 기운이 아예 없어. ${p.lacking[0]}을 채우는 사람·공간을 가까이 둬.`
+      ? `${p.lacking.join('·')} 기운이 아예 없어. ${J(p.lacking[0], '을', '를')} 채우는 사람·공간을 가까이 둬.`
       : `${p.weakest} 기운이 제일 약해. 무리하면 여기서 무너져.`;
     $('#obaek').innerHTML = ob + `<p class="ob-note"><b>${p.dominant}</b> ${Math.round(p.pct[p.dominant])}% · ${lackTxt}</p>`;
 
@@ -1684,7 +1684,7 @@
       const keep = [];
       const lackA = A.saju.lacking.length ? A.saju.lacking.join('·') : A.saju.weakest;
       const lackB = B.saju.lacking.length ? B.saju.lacking.join('·') : B.saju.weakest;
-      keep.push(`${A.name}는 ${lackA}이 모자라고, ${B.name}는 ${lackB}가 모자라. 서로 그걸 채워주는 게 이 관계의 무기야. 같이 있으면 이상하게 안정되는 날이 있잖아. 그게 이거야.`);
+      keep.push(`${J(A.name, '은', '는')} ${J(lackA, '이', '가')} 모자라고, ${J(B.name, '은', '는')} ${J(lackB, '이', '가')} 모자라. 서로 그걸 채워주는 게 이 관계의 무기야. 같이 있으면 이상하게 안정되는 날이 있잖아. 그게 이거야.`);
       if (an.comp >= 60) keep.push(`오행 보완도 ${an.comp}%. 서로 없는 걸 갖고 있어. 그래서 오래 같이 있으면 둘 다 조금씩 나아져. 이런 궁합은 흔하지 않아.`);
       else keep.push(`오행 겹침이 ${an.overlap}%야. 비슷한 것끼리 모인 사이. 편하지만 같이 망하는 길도 빨라. 한 명이 흔들리면 다른 명도 같이 가라앉아.`);
       if (rA.cheat >= 45 || rB.cheat >= 45) {
