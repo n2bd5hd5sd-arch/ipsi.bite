@@ -1751,7 +1751,7 @@ GIST|금|광주|국립 과기원
 
   function bedOther(P, f) {
     const N = P.name;
-    if (f.heavy.includes('화')) return `쟤는 욕이 센 편이야. 뜨겁고 빠른데 끝도 빨라. ${N}가 아직인데 혼자 끝나 있으면 서운해할 거야.`;
+    if (f.heavy.includes('화')) return `쟤는 욕이 센 편이야. 뜨겁고 빠른데 끝도 빨라. 네가 아직인데 혼자 끝나 있으면 서운해할 거야.`;
     if (f.heavy.includes('수')) return '쟤는 겉으론 조용한데 속은 깊어. 말보다 스킨십으로 확인하는 타입이라 주변에서 음흉하다는 소리를 들어. 틀린 말은 아니야.';
     if (f.heavy.includes('금')) return '쟤는 절제가 심해서 좋아도 티를 안 내. 그래서 너는 자기가 싫은 줄 알아. 문 열면 다른데, 열기까지가 오래 걸려.';
     if (f.heavy.includes('토')) return '쟤는 느린 대신 지구력이 있어. 한 번 열리면 오래 가. 대신 그게 습관이 되면 설렘이 사라져.';
