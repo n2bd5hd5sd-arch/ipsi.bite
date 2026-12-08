@@ -939,18 +939,18 @@
     return (c - 0xAC00) % 28 !== 0;
   };
   const J = (w, withB, noB) => w + (hasBatchim(w) ? withB : noB);
+  const josa = (w, withB, noB) => (hasBatchim(w) ? withB : noB);
   function fixParticles(text, names) {
     let out = text;
     (names || []).forEach(n => {
       if (!n) return;
-      const esc = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const b = hasBatchim(n);
       out = out
-        .replace(new RegExp(esc + '는', 'g'), n + (b ? '은' : '는'))
-        .replace(new RegExp(esc + '가', 'g'), n + (b ? '이' : '가'))
-        .replace(new RegExp(esc + '를', 'g'), n + (b ? '을' : '를'))
-        .replace(new RegExp(esc + '와', 'g'), n + (b ? '과' : '와'))
-        .replace(new RegExp(esc + '야', 'g'), n + (b ? '아' : '야'));
+        .split(n + '는').join(n + (b ? '은' : '는'))
+        .split(n + '가').join(n + (b ? '이' : '가'))
+        .split(n + '를').join(n + (b ? '을' : '를'))
+        .split(n + '와').join(n + (b ? '과' : '와'))
+        .split(n + '야').join(n + (b ? '아' : '야'));
     });
     return out;
   }
@@ -1425,9 +1425,9 @@
     const g = goodCore(P, f);
     const extra = strengths.length ? ` 거기에 ${strengths.slice(0, 2).join(', ')}까지 있으니까, 솔직히 반할 만해.` : '';
     if (mode === 'lover') {
-      return `근데 좋은 말도 할게. ${J(N, '은', '는')} ${g.core}${J(g.core, '이야', '야')}. ${g.sub}${extra} 이 사주는 사람을 오래 붙잡는 힘이 있어. 문제는 그 힘을 ${isM ? '자기 편하게만' : '확인받는 데만'} 쓴다는 거야.`;
+      return `근데 좋은 말도 할게. ${J(N, '은', '는')} ${g.core}${josa(g.core, '이야', '야')}. ${g.sub}${extra} 이 사주는 사람을 오래 붙잡는 힘이 있어. 문제는 그 힘을 ${isM ? '자기 편하게만' : '확인받는 데만'} 쓴다는 거야.`;
     }
-    return `좋은 말도 해야지. ${J(N, '은', '는')} ${g.core}${J(g.core, '이야', '야')}. ${g.sub}${extra} 그래서 네가 이 사람을 못 끊는 거야. 나쁜 사람이면 끊었지.`;
+    return `좋은 말도 해야지. ${J(N, '은', '는')} ${g.core}${josa(g.core, '이야', '야')}. ${g.sub}${extra} 그래서 네가 이 사람을 못 끊는 거야. 나쁜 사람이면 끊었지.`;
   }
 
   /* 성욕 · 스킨십 · 속궁합 기질 */
@@ -1662,7 +1662,7 @@
 
       fight.push(cheatSpice(A, fA, rA));
       fight.push(cheatSpice(B, fB, rB));
-      fight.push(`바람 위험도는 ${A.name} <em>${rA.cheat}%</em>, ${B.name} <em>${rB.cheat}%</em>. 높은 쪽은 ${Acheat.name}. 이 사람 폰을 뒤지면 네가 더 아플 거야. 뒤지지 말고, 대신 ${Bcheat.name}가 먼저 선을 그어. 밤 연락, 술자리, 이성 친구 — 이 셋은 서로 공개해.`);
+      fight.push(`바람 위험도는 ${A.name} <em>${rA.cheat}%</em>, ${B.name} <em>${rB.cheat}%</em>. 높은 쪽은 ${Acheat.name}${josa(Acheat.name, '이야', '야')}. 이 사람 폰을 뒤지면 네가 더 아플 거야. 뒤지지 말고, 대신 ${Bcheat.name}가 먼저 선을 그어. 밤 연락, 술자리, 이성 친구 — 이 셋은 서로 공개해.`);
 
       const clingCand = rA.cling >= rB.cling ? [A, fA, rA] : [B, fB, rB];
       const [CP, cf, cr] = clingCand;
@@ -1678,7 +1678,7 @@
       const coreA = goodCore(A, fA).core, coreB = goodCore(B, fB, 1).core;
       const cA2 = coreA === coreB ? goodCore(A, fA, 1).core : coreA;
       const cB2 = coreA === coreB ? goodCore(B, fB, 0).core : coreB;
-      fight.push(`좋은 말로 마무리할게. 이 조합은 ${A.name}의 ${cA2}${J(cA2, '과', '와')} ${B.name}의 ${cB2}${J(cB2, '이', '가')} 만난 거야. 서로한테 없는 걸 갖고 있어서, 잘만 쓰면 진짜 오래 가.`);
+      fight.push(`좋은 말로 마무리할게. 이 조합은 ${A.name}의 ${cA2}${josa(cA2, '과', '와')} ${B.name}의 ${cB2}${josa(cB2, '이', '가')} 만난 거야. 서로한테 없는 걸 갖고 있어서, 잘만 쓰면 진짜 오래 가.`);
 
       /* CH.5 — 오래 가는 비결 */
       const keep = [];
@@ -1791,9 +1791,9 @@
           <span class="dx-el">${d.person.saju.dayHanja}일주 · ${STEM_EL[d.person.saju.dayHanja[0]]} · ${BRANCH_EL[d.person.saju.dayHanja[1]]}</span>
           <span class="dx-flags">${flagChips(d.flags, R.mode).map(x => `<span>${x}</span>`).join('')}</span>
         </div>
-        ${d.lines.map(t => `<p>${tone2(t)}</p>`).join('')}
-        ${d.bed ? `<p class="dx-bed">${tone2(d.bed)}</p>` : ''}
-        <p class="dx-warm">${tone2(d.warm)}</p>
+        ${d.lines.map(t => `<p>${P2(t)}</p>`).join('')}
+        ${d.bed ? `<p class="dx-bed">${P2(d.bed)}</p>` : ''}
+        <p class="dx-warm">${P2(d.warm)}</p>
       </div>`).join('');
 
     $('#compatKeywords').innerHTML = R.keywords.map(k => `<span>${escapeHtml(k)}</span>`).join('');
