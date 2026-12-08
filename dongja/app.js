@@ -389,7 +389,7 @@ GIST|금|광주|국립 과기원
         why = `${u.name}는 ${u.region}의 ${u.type}이야. 네 사주에 없는 결이라 오히려 자극이 돼.${typeNote}`;
       }
       const label = i === 0 ? '찐 1픽' : i === 1 ? '2픽' : '3픽';
-      return { ...u, why, label, vibe: `${u.region} · ${u.type}` };
+      return { ...u, why, label, majors: MAJORS_BY_EL[u.el], vibe: `${u.region} · ${u.type}` };
     });
 
     return {
