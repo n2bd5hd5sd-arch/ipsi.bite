@@ -55,7 +55,7 @@
     <section class="menu">
       <div class="sec-head">
         <h2>뭐가 궁금한데?</h2>
-        <span class="sec-count">05 MENUS</span>
+        <span class="sec-count">06 MENUS</span>
       </div>
 
       <div class="grid">
@@ -114,6 +114,20 @@
             <p class="card-quote">“야, 아직도 그 사람 연락 기다려? 정신 차려”</p>
           </span>
         </a>
+
+        <a class="card card-wide" href="#compat" data-go="compat">
+          <span class="card-media compat-media">
+            <span class="ca-pillar">甲子</span>
+            <span class="ca-join">合</span>
+            <span class="ca-pillar ca-b">丙午</span>
+            <span class="idx">05</span>
+            <em class="ca-new">NEW</em>
+          </span>
+          <span class="card-body">
+            <strong class="card-title">팩폭 궁합 <em>우정 · 연인</em></strong>
+            <p class="card-quote">“둘이 왜 붙어 다니는지, 동자가 다 봐줄게.”</p>
+          </span>
+        </a>
       </div>
 
       <a class="special" href="#face" data-go="face">
@@ -129,7 +143,7 @@
       </a>
     </section>
 
-    <p class="foot-note">재미로 보는 사주입니다 · 무료 체험 &amp; 프로토타입<br><span>© 2026 동자당</span></p>
+    <p class="foot-note">재미로 보는 사주입니다 · 전 챕터 무료 오픈 중<br><span>© 2026 동자당</span></p>
   </main>
 
   <!-- ============ INPUT ============ -->
@@ -231,31 +245,32 @@
       </div>
     </section>
 
-    <section class="chapter locked">
-      <div class="ch-head"><span class="ch-no">CH.3</span><span class="lock-tag">🔒 잠김</span></div>
+    <section class="chapter" data-lock="3">
+      <div class="ch-head"><span class="ch-no">CH.3</span><span class="ch-tag">무료</span><span class="lock-tag" hidden>🔒 잠김</span></div>
       <h3 class="ch-title">2027 월별 상세 흐름</h3>
       <div class="lock-body" id="lock3"></div>
-      <div class="blur-veil"><span>🔒</span></div>
+      <div class="blur-veil" hidden><span>🔒</span></div>
     </section>
 
-    <section class="chapter locked">
-      <div class="ch-head"><span class="ch-no">CH.4</span><span class="lock-tag">🔒 잠김</span></div>
+    <section class="chapter" data-lock="4">
+      <div class="ch-head"><span class="ch-no">CH.4</span><span class="ch-tag">무료</span><span class="lock-tag" hidden>🔒 잠김</span></div>
       <h3 class="ch-title">조심해야 할 달 · 귀인</h3>
       <div class="lock-body" id="lock4"></div>
-      <div class="blur-veil"><span>🔒</span></div>
+      <div class="blur-veil" hidden><span>🔒</span></div>
     </section>
 
-    <section class="chapter locked">
-      <div class="ch-head"><span class="ch-no">CH.5</span><span class="lock-tag">🔒 잠김</span></div>
+    <section class="chapter" data-lock="5">
+      <div class="ch-head"><span class="ch-no">CH.5</span><span class="ch-tag">무료</span><span class="lock-tag" hidden>🔒 잠김</span></div>
       <h3 class="ch-title" id="lock5Title">맞춤 전략</h3>
       <div class="lock-body" id="lock5"></div>
-      <div class="blur-veil"><span>🔒</span></div>
+      <div class="blur-veil" hidden><span>🔒</span></div>
     </section>
 
+    <a class="more-link" href="#compat" data-go="compat"><u>팩폭 궁합도 보러 가기</u></a>
     <a class="more-link" href="#home" data-go="home"><u>다른 사주 보러 가기</u></a>
-    <p class="foot-note">재미로 보는 사주입니다 · 무료 체험 &amp; 프로토타입</p>
+    <p class="foot-note">재미로 보는 사주입니다 · Ch.1~5 전부 무료 오픈 중</p>
 
-    <div class="dock">
+    <div class="dock" id="reportDock" hidden>
       <button class="btn-primary wide lock-cta" id="openReport">🔒 아기동자 풀버전 리포트 열기 (2,900원)</button>
       <p class="dock-note">Ch.3~5 · 월별 흐름 · 귀인 · 맞춤 전략</p>
     </div>
@@ -296,14 +311,117 @@
         <div class="prose" id="faceBody"></div>
         <div class="face-grid" id="faceGrid"></div>
         <div class="face-summary" id="faceSummary"></div>
-        <div class="locked-mini">
-          <p>🔒 풀버전 관상 리포트 — 재물운·배우자운·올해 이사/이직 타이밍</p>
+
+        <div class="face-extra">
+          <div class="ch-head"><span class="ch-no">CH.2</span><span class="ch-tag">무료</span></div>
+          <h3 class="ch-title">재물운 · 배우자운 · 올해 타이밍</h3>
+          <div class="prose" id="faceExtra"></div>
         </div>
-        <button class="btn-primary wide" id="faceReport">🔒 아기동자 풀버전 관상 열기 (2,900원)</button>
+
+        <div class="dock" id="faceReportDock" hidden>
+          <button class="btn-primary wide" id="faceReport">🔒 아기동자 풀버전 관상 열기 (2,900원)</button>
+          <p class="dock-note">재물운 · 배우자운 · 이사/이직 타이밍</p>
+        </div>
         <a class="more-link" href="#home" data-go="home"><u>다른 사주 보러 가기</u></a>
-        <p class="foot-note">재미로 보는 사주입니다 · 무료 체험 &amp; 프로토타입</p>
+        <p class="foot-note">재미로 보는 사주입니다 · 전 챕터 무료 오픈 중</p>
       </section>
     </section>
+  </main>
+
+  <!-- ============ COMPAT (INPUT) ============ -->
+  <main class="view" id="view-compat" hidden>
+    <section class="sub">
+      <div class="sub-head">
+        <span class="menu-chip">팩폭 궁합</span>
+        <h2 class="sub-title">둘 다 생일 대라</h2>
+        <p class="sub-sub" id="compatGreeting">“둘이 왜 붙어 다니는지, 동자가 다 봐줄게.”</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label">어떤 사이야</span>
+        <div class="seg" id="cMode" role="group">
+          <button type="button" class="seg-btn is-on" data-mode="friend">우정 궁합</button>
+          <button type="button" class="seg-btn" data-mode="lover">연인 궁합</button>
+        </div>
+      </div>
+
+      <div id="compatPeople"></div>
+
+      <p class="form-note">입력한 정보는 이 기기에서만 계산되고 서버에 저장되지 않아요.</p>
+    </section>
+
+    <div class="dock">
+      <button class="btn-primary wide" id="submitCompat">궁합 까보기</button>
+    </div>
+  </main>
+
+  <!-- ============ COMPAT (RESULT) ============ -->
+  <main class="view" id="view-compat-result" hidden>
+    <section class="sub result-head">
+      <p class="result-kicker" id="compatKicker">우정 궁합</p>
+      <h2 class="result-title" id="compatTitle">둘의 궁합, 까봤다</h2>
+      <div class="score-card">
+        <div class="score-ring" id="scoreRing" style="--p:0">
+          <span class="score-num" id="scoreNum">0<small>점</small></span>
+        </div>
+        <div class="score-info">
+          <strong id="scoreNick">—</strong>
+          <span id="scoreBand">—</span>
+          <p id="scoreLine">—</p>
+        </div>
+      </div>
+      <div class="chips" id="compatChips"></div>
+    </section>
+
+    <section class="chapter">
+      <div class="ch-head"><span class="ch-no">CH.1</span><span class="ch-tag">무료</span></div>
+      <h3 class="ch-title">동자가 둘 다 봤다</h3>
+      <div class="prose" id="cch1"></div>
+    </section>
+
+    <section class="chapter">
+      <div class="ch-head"><span class="ch-no">CH.2</span><span class="ch-tag">무료</span></div>
+      <h3 class="ch-title">일주 · 오행 비교</h3>
+      <div class="pillar-pair" id="pillarPair"></div>
+      <div class="cmp-legend" id="cmpLegend"></div>
+      <div class="cmp" id="cmpBars"></div>
+      <p class="ob-note" id="cmpNote"></p>
+      <div class="keywords" id="compatKeywords"></div>
+
+      <div class="charm-box">
+        <div class="charm-head">
+          <strong>궁합 부적</strong>
+          <span>스토리에 올려 ㅋ</span>
+        </div>
+        <div class="charm-preview"><canvas id="compatCharm" width="1080" height="1920"></canvas></div>
+        <div class="charm-actions">
+          <button class="btn-ghost small" id="saveCompatCharm">PNG 저장</button>
+          <button class="btn-primary small" id="keepCompatCharm">부적함에 담기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="ch-head"><span class="ch-no">CH.3</span><span class="ch-tag">무료</span></div>
+      <h3 class="ch-title" id="cch3Title">같이 일하면 어떨까</h3>
+      <div class="prose" id="cch3"></div>
+    </section>
+
+    <section class="chapter">
+      <div class="ch-head"><span class="ch-no">CH.4</span><span class="ch-tag">무료</span></div>
+      <h3 class="ch-title" id="cch4Title">돈 · 비밀, 믿어도 돼?</h3>
+      <div class="prose" id="cch4"></div>
+    </section>
+
+    <section class="chapter">
+      <div class="ch-head"><span class="ch-no">CH.5</span><span class="ch-tag">무료</span></div>
+      <h3 class="ch-title" id="cch5Title">손절 주의 포인트</h3>
+      <div class="prose" id="cch5"></div>
+    </section>
+
+    <a class="more-link" href="#compat" data-go="compat"><u>다른 궁합 보러 가기</u></a>
+    <a class="more-link" href="#home" data-go="home"><u>다른 사주 보러 가기</u></a>
+    <p class="foot-note">재미로 보는 사주입니다 · 전 챕터 무료 오픈 중</p>
   </main>
 
   <!-- ============ CHARM ============ -->

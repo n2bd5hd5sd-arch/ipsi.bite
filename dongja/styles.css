@@ -482,3 +482,86 @@ button{-webkit-appearance:none;appearance:none;background:none;border:0;font:inh
 
 .ci-body em{display:block;margin-top:3px;font-style:normal;font-size:8.5px;color:#7E7B75;letter-spacing:-.01em}
 .ci-go{flex:none;margin-left:auto;font-size:8.5px;font-weight:700;color:var(--gold);border:1px solid rgba(210,178,118,.32);border-radius:999px;padding:5px 9px 4px}
+
+/* ================= compat (우정 · 연인) ================= */
+.card-wide{grid-column:1/-1;flex-direction:row}
+.card-wide .card-media{width:104px;flex:none;aspect-ratio:auto;min-height:96px}
+.card-wide .card-body{justify-content:center;padding:11px 12px 12px}
+.card-title em{display:inline-block;margin-left:4px;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.02em;color:var(--gold);vertical-align:2px}
+.compat-media{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  background:
+    radial-gradient(120% 140% at 50% 0%,rgba(210,178,118,.26) 0%,rgba(210,178,118,.05) 46%,rgba(11,11,13,0) 100%),
+    linear-gradient(160deg,#1A1712,#0F0F12 70%);
+}
+.compat-media::before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(210,178,118,.22);border-radius:8px;pointer-events:none;
+}
+.ca-pillar{
+  position:relative;font-family:var(--serif);font-size:17px;font-weight:700;
+  letter-spacing:.02em;color:#EDE4D2;writing-mode:vertical-rl;line-height:1.05;
+}
+.ca-pillar.ca-b{color:#D2B276}
+.ca-join{
+  position:relative;font-family:var(--serif);font-size:15px;color:var(--vermilion);
+  margin:0 1px;opacity:.92;
+}
+.ca-new{
+  position:absolute;right:7px;bottom:6px;font-style:normal;
+  font-size:6.5px;font-weight:800;letter-spacing:.1em;
+  color:var(--gold-ink);background:var(--gold);border-radius:3px;padding:1.5px 4px;
+}
+
+/* compat input */
+.person{margin-top:14px;padding:13px 13px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.person-head{display:flex;align-items:center;gap:7px;margin-bottom:11px}
+.person-no{
+  width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  font-size:9px;font-weight:800;color:var(--gold-ink);background:var(--gold);
+}
+.person-head strong{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.person-head em{margin-left:auto;font-style:normal;font-size:9px;color:var(--ivory-3)}
+.person .form{gap:11px;margin-top:0}
+
+/* compat result */
+.score-card{
+  display:flex;align-items:center;gap:15px;margin-top:14px;padding:15px 15px 16px;
+  border-radius:18px;
+  background:linear-gradient(150deg,rgba(210,178,118,.13) 0%,rgba(19,19,22,0) 58%),var(--card);
+  border:1px solid rgba(210,178,118,.28);
+}
+.score-ring{
+  position:relative;flex:none;width:88px;height:88px;border-radius:50%;
+  display:grid;place-items:center;
+  background:conic-gradient(var(--gold) calc(var(--p) * 1%),rgba(243,239,230,.08) 0);
+}
+.score-ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#101013;border:1px solid rgba(210,178,118,.12)}
+.score-num{position:relative;z-index:1;font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ivory);line-height:1;letter-spacing:-.02em}
+.score-num small{font-size:9.5px;color:var(--ivory-3);margin-left:1px;font-weight:400}
+.score-info{min-width:0}
+.score-info strong{display:block;font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.score-info span{display:inline-block;margin-top:5px;font-size:8.5px;font-weight:800;letter-spacing:.06em;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:3px 7px 2px}
+.score-info p{margin-top:7px;font-size:10px;line-height:1.55;color:#A29E95;letter-spacing:-.01em}
+
+.pillar-pair{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:6px;margin-top:6px}
+.pp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 11px;border-radius:12px;background:#17171B;border:1px solid var(--line)}
+.pp-name{max-width:100%;font-size:10px;color:var(--ivory-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-pillar{font-family:var(--serif);font-size:29px;font-weight:700;letter-spacing:.06em;color:var(--ivory);line-height:1.1}
+.pp-el{font-size:9px;color:var(--gold);letter-spacing:-.01em}
+.pp-x{text-align:center;font-family:var(--serif);font-size:14px;color:var(--gold);opacity:.85}
+
+.cmp-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;font-size:9px;color:var(--ivory-3)}
+.cmp-legend i{display:inline-block;width:9px;height:5px;border-radius:2px;margin-right:4px;vertical-align:1px}
+.cmp-legend .lg-a i{background:linear-gradient(90deg,#7E6A46,#D2B276)}
+.cmp-legend .lg-b i{background:linear-gradient(90deg,#8A8883,#F3EFE6)}
+.cmp{margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.cmp-row{display:grid;grid-template-columns:14px 1fr 54px;gap:9px;align-items:center}
+.cmp-bars{display:flex;flex-direction:column;gap:3px}
+.cmp-bar{display:block;height:5px;border-radius:999px;background:#1D1D21;overflow:hidden}
+.cmp-bar i{display:block;height:100%;border-radius:999px;min-width:2px}
+.cmp-bar.a i{background:linear-gradient(90deg,#7E6A46,#D2B276)}
+.cmp-bar.b i{background:linear-gradient(90deg,#8A8883,#F3EFE6)}
+.cmp-pct{font-size:8.5px;color:var(--ivory-3);text-align:right;letter-spacing:.01em}
+
+.face-extra{margin-top:16px;padding-top:14px;border-top:1px solid rgba(243,239,230,.07)}
+.face-extra .ch-title{margin-top:2px}
