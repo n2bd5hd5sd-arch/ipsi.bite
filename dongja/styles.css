@@ -565,3 +565,27 @@ button{-webkit-appearance:none;appearance:none;background:none;border:0;font:inh
 
 .face-extra{margin-top:16px;padding-top:14px;border-top:1px solid rgba(243,239,230,.07)}
 .face-extra .ch-title{margin-top:2px}
+
+/* compat — 각자 사주 팩폭 */
+.dx-wrap{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.dx{padding:12px 12px 13px;border-radius:12px;background:#17171B;border:1px solid var(--line)}
+.dx-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.dx-head strong{font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+.dx-el{font-size:8.5px;color:var(--ivory-3);letter-spacing:-.01em}
+.dx-flags{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.dx-flags span{
+  font-size:7.5px;font-weight:800;letter-spacing:.02em;
+  color:#E08B85;border:1px solid rgba(196,81,74,.45);border-radius:999px;
+  padding:2px 6px 1.5px;
+}
+.dx p{font-size:11.5px;line-height:1.72;color:#C9C5BC;letter-spacing:-.01em}
+.dx p + p{margin-top:6px}
+.dx p em{font-style:normal;color:var(--gold)}
+
+/* 팩폭 뒤 따뜻한 한 마디 · 속궁합 */
+.dx-bed{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(196,81,74,.28);color:#D6C6C3 !important}
+.dx-warm{margin-top:8px;padding:9px 10px;border-radius:9px;background:rgba(210,178,118,.08);border:1px solid rgba(210,178,118,.24);color:#E2D6BC !important}
+.warm-note{padding:10px 11px;border-radius:10px;background:rgba(210,178,118,.08);border:1px solid rgba(210,178,118,.24);color:#E2D6BC !important}
+.prose p.warm-note + p.warm-note{margin-top:7px}
+.risk-note{margin-top:10px !important;font-size:10.5px !important;color:#E08B85 !important;letter-spacing:.02em}
+.risk-note b{color:#F0A9A3;font-weight:800}
