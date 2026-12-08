@@ -591,3 +591,17 @@ button{-webkit-appearance:none;appearance:none;background:none;border:0;font:inh
 .prose p.warm-note + p.warm-note{margin-top:7px}
 .risk-note{margin-top:12px !important;font-size:12.5px !important;color:#E08B85 !important;letter-spacing:.01em}
 .risk-note b{color:#F0A9A3;font-weight:800}
+
+/* 찰떡 대학 */
+.uni-card{padding:13px 13px 14px;border-radius:13px;background:#17171B;border:1px solid var(--line);margin-top:9px}
+.uni-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.uni-rank{font-size:8px;font-weight:800;letter-spacing:.05em;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:2.5px 6px 2px}
+.uni-head strong{font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:-.03em}
+.uni-head em{font-style:normal;font-size:9px;color:var(--ivory-3);margin-left:auto}
+.uni-card p{font-size:14px;line-height:1.8;color:#D2CEC5;letter-spacing:-.012em}
+.uni-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.uni-tags span{font-size:10.5px;font-weight:700;color:#DCC49A;border:1px solid rgba(210,178,118,.34);border-radius:999px;padding:3px 8px 2.5px}
+.uni-major{margin-top:12px;padding:12px 13px;border-radius:12px;background:rgba(210,178,118,.08);border:1px solid rgba(210,178,118,.24)}
+.uni-major strong{display:block;font-size:13px;font-weight:800;color:#E9DFC9;letter-spacing:-.02em}
+.uni-major p{margin-top:5px;font-size:13.5px;line-height:1.75;color:#CFC6B2}
+.uni-punch{margin-top:12px;padding:12px 13px;border-radius:12px;background:rgba(196,81,74,.12);border:1px solid rgba(196,81,74,.36);font-size:14px;line-height:1.8;color:#EBD9D6}
