@@ -181,7 +181,7 @@ img{display:block;max-width:100%}
 }
 .card-quote{
   margin-top:4px;
-  font-size:10px;line-height:1.52;letter-spacing:-.01em;
+  font-size:11.5px;line-height:1.55;letter-spacing:-.01em;
   color:#A29E95;
 }
 
@@ -267,7 +267,7 @@ img{display:block;max-width:100%}
   font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1.3;
   margin-top:10px;
 }
-.sub-sub{margin-top:6px;font-size:11.5px;line-height:1.6;color:var(--ivory-2);letter-spacing:-.01em}
+.sub-sub{margin-top:6px;font-size:13px;line-height:1.65;color:var(--ivory-2);letter-spacing:-.01em}
 
 /* form */
 .form{display:flex;flex-direction:column;gap:14px;margin-top:4px}
@@ -318,12 +318,12 @@ body.no-nav .app{padding-bottom:104px}
 .result-kicker{font-size:9px;font-weight:700;letter-spacing:.14em;color:var(--gold)}
 .result-title{
   font-family:var(--serif);
-  font-size:22px;font-weight:700;letter-spacing:-.04em;line-height:1.34;
+  font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1.34;
   margin-top:8px;
 }
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chips span{
-  font-size:9.5px;font-weight:600;color:#C9C4B8;
+  font-size:10.5px;font-weight:600;color:#C9C4B8;
   border:1px solid var(--line);border-radius:999px;
   padding:5px 9px 4px;background:#131316;
 }
@@ -338,9 +338,9 @@ body.no-nav .app{padding-bottom:104px}
 .ch-no{font-size:8px;font-weight:700;letter-spacing:.18em;color:var(--gold)}
 .ch-tag{font-size:7.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:2.5px 6px}
 .lock-tag{font-size:8.5px;color:#6E6C69;letter-spacing:.02em}
-.ch-title{font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:-.035em;line-height:1.35;margin-bottom:8px}
-.prose p{font-size:12.5px;line-height:1.78;color:#C9C5BC;letter-spacing:-.01em}
-.prose p + p{margin-top:9px}
+.ch-title{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.035em;line-height:1.35;margin-bottom:10px}
+.prose p{font-size:14.5px;line-height:1.86;color:#D2CEC5;letter-spacing:-.012em}
+.prose p + p{margin-top:11px}
 .prose p b{color:var(--ivory);font-weight:700}
 .prose p em{font-style:normal;color:var(--gold)}
 
@@ -350,12 +350,12 @@ body.no-nav .app{padding-bottom:104px}
 .ob-bar{display:block;height:6px;border-radius:999px;background:#202024;overflow:hidden}
 .ob-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7E6A46,#D2B276)}
 .ob-pct{font-size:9px;color:var(--ivory-3);text-align:right;letter-spacing:.02em}
-.ob-note{margin-top:10px;font-size:10.5px;line-height:1.6;color:#A29E95}
+.ob-note{margin-top:11px;font-size:12.5px;line-height:1.7;color:#A29E95}
 .ob-note b{color:var(--gold);font-weight:800}
 
 .keywords{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .keywords span{
-  font-size:10.5px;font-weight:700;letter-spacing:-.01em;color:#DCC49A;
+  font-size:12px;font-weight:700;letter-spacing:-.01em;color:#DCC49A;
   border:1px solid rgba(210,178,118,.36);border-radius:999px;
   padding:6px 10px 5px;
 }
@@ -412,7 +412,7 @@ body.no-nav .app{padding-bottom:104px}
 .face-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .face-cell{padding:10px;border-radius:12px;background:#17171B;border:1px solid var(--line)}
 .face-cell strong{display:block;font-size:10.5px;color:var(--gold);margin-bottom:3px;letter-spacing:-.01em}
-.face-cell span{font-size:10px;line-height:1.55;color:#A8A49B;letter-spacing:-.01em}
+.face-cell span{font-size:12px;line-height:1.66;color:#B4B0A7;letter-spacing:-.01em}
 .face-summary{
   margin-top:12px;padding:12px;border-radius:12px;
   background:rgba(210,178,118,.07);border:1px solid rgba(210,178,118,.26);
@@ -561,7 +561,7 @@ button{-webkit-appearance:none;appearance:none;background:none;border:0;font:inh
 .cmp-bar i{display:block;height:100%;border-radius:999px;min-width:2px}
 .cmp-bar.a i{background:linear-gradient(90deg,#7E6A46,#D2B276)}
 .cmp-bar.b i{background:linear-gradient(90deg,#8A8883,#F3EFE6)}
-.cmp-pct{font-size:8.5px;color:var(--ivory-3);text-align:right;letter-spacing:.01em}
+.cmp-pct{font-size:10px;color:var(--ivory-3);text-align:right;letter-spacing:.01em}
 
 .face-extra{margin-top:16px;padding-top:14px;border-top:1px solid rgba(243,239,230,.07)}
 .face-extra .ch-title{margin-top:2px}
@@ -572,20 +572,22 @@ button{-webkit-appearance:none;appearance:none;background:none;border:0;font:inh
 .dx-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
 .dx-head strong{font-size:11.5px;font-weight:800;letter-spacing:-.02em}
 .dx-el{font-size:8.5px;color:var(--ivory-3);letter-spacing:-.01em}
+.dx-role{font-size:8px;font-weight:800;letter-spacing:.06em;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:2.5px 6px 2px}
+.dx-role.other{background:#2A2A30;color:#B9B4A8;border:1px solid rgba(210,178,118,.28)}
 .dx-flags{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .dx-flags span{
   font-size:7.5px;font-weight:800;letter-spacing:.02em;
   color:#E08B85;border:1px solid rgba(196,81,74,.45);border-radius:999px;
   padding:2px 6px 1.5px;
 }
-.dx p{font-size:11.5px;line-height:1.72;color:#C9C5BC;letter-spacing:-.01em}
-.dx p + p{margin-top:6px}
+.dx p{font-size:14px;line-height:1.8;color:#D2CEC5;letter-spacing:-.012em}
+.dx p + p{margin-top:9px}
 .dx p em{font-style:normal;color:var(--gold)}
 
 /* 팩폭 뒤 따뜻한 한 마디 · 속궁합 */
 .dx-bed{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(196,81,74,.28);color:#D6C6C3 !important}
 .dx-warm{margin-top:8px;padding:9px 10px;border-radius:9px;background:rgba(210,178,118,.08);border:1px solid rgba(210,178,118,.24);color:#E2D6BC !important}
-.warm-note{padding:10px 11px;border-radius:10px;background:rgba(210,178,118,.08);border:1px solid rgba(210,178,118,.24);color:#E2D6BC !important}
+.warm-note{padding:12px 13px;border-radius:10px;background:rgba(210,178,118,.08);border:1px solid rgba(210,178,118,.24);color:#E9DFC9 !important;font-size:14.5px !important;line-height:1.82 !important}
 .prose p.warm-note + p.warm-note{margin-top:7px}
-.risk-note{margin-top:10px !important;font-size:10.5px !important;color:#E08B85 !important;letter-spacing:.02em}
+.risk-note{margin-top:12px !important;font-size:12.5px !important;color:#E08B85 !important;letter-spacing:.01em}
 .risk-note b{color:#F0A9A3;font-weight:800}

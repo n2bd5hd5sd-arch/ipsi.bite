@@ -1311,98 +1311,6 @@
     return { cheat: clamp(cheat, 8, 94), cling: clamp(cling, 10, 94) };
   }
 
-  /* Ch.2 — 각자 사주 까기 (성별·오행·십성 기반) */
-  function personSpice(P, f, mode) {
-    const isM = P.gender === 'm';
-    const N = P.name;
-    const cute = isM ? '오빠' : '언니';
-    const out = [];
-
-    if (mode === 'lover') {
-      if (isM && f.jaeda) {
-        out.push(`야, ${N}. 이 오빠 사주 봐라. 재성(여자 기운)이 ${f.jaeCnt}개야. 이게 넘치면 밖에서 눈 돌아가. 나쁜 놈이라서가 아니라 사주가 그렇게 생겨서, 연락 텀 길어지면 그 사이에 딴생각 품어. “바빠서 못 봤어”가 세 번 나오면 그건 바쁜 게 아니야.`);
-        if (f.pyeonJae && !f.jeongJae) out.push('게다가 편재만 있어. 편재는 즐기는 재물이야. 사람도 그렇게 봐. 한 사람 정해서 책임지는 쪽보다, 여럿이랑 가볍게 노는 쪽이 편한 사주야.');
-      } else if (isM && f.mujae) {
-        out.push(`야, ${N}. 재성이 하나도 없어. 여자한테 무관심한 게 아니라 귀찮아하는 쪽이야. 그래서 만나놓고 어느 날 갑자기 잠수 타. 그게 바람보다 더 미치는 거야.`);
-      } else if (!isM && f.gwansal) {
-        out.push(`야, ${N}. 관살혼잡이야. 정관이랑 편관이 같이 있어서 남자가 두 갈래로 꼬여. 한 명 정하고 나머지 정리 안 하면 결국 언니가 양다리·어장 걸치는 쪽이 돼. 순진한 척하지 마. “그냥 친한 오빠” 소리 하면서 밤에 답장하는 거, 그거 어장이야.`);
-      } else if (!isM && f.pyeonGwanCnt >= 2) {
-        out.push(`언니 ${N}, 편관이 ${f.pyeonGwanCnt}개야. 이 사주는 순한 남자한테 흥미가 없어. 사납거나, 이미 누가 있는 남자한테 끌려. 그게 재미있어서야. 근데 그 남자는 널 안 고를 확률이 높아.`);
-      } else if (!isM && f.mugwan) {
-        out.push(`언니 ${N}, 관성이 하나도 없어. 이건 남자 인연이 없는 게 아니라 남자를 필요로 안 하는 사주야. 그래서 만나는 사람한테 마음이 빨리 식고, 그게 상대한텐 양다리처럼 보여.`);
-      } else if (f.jaeda) {
-        out.push(`${cute} ${N}, 재다야. 돈 버는 재주는 센데 그만큼 사람 보는 눈이 계산적이야. 조건 보고 만나면 결국 네가 심심해져서 딴 데 봐.`);
-      }
-
-      if (f.dowa) {
-        out.push(`도화가 깔려 있어. 이성 눈에 잘 띄는 기질이야. 이건 죄가 아니야. 근데 본인이 그걸 즐기기 시작하면 그때부터 사람이 바뀌어. ${N} 주변엔 늘 누가 있고, ${N}는 그걸 “그냥 친구”라고 불러.`);
-      }
-      if (f.yeokma) {
-        out.push('역마살. 가만히 못 있는 사주야. 연락 텀 길어지는 이유가 여기 있어. 바쁜 게 아니라 다른 데 정신이 팔린 거야.');
-      }
-      if (f.heavy.includes('화')) {
-        out.push('화가 과다해. 불 붙으면 앞뒤 안 봐. 시작은 뜨겁고 끝은 재로 남아. 환승이별은 대개 이 사주에서 나와.');
-      }
-      if (f.heavy.includes('수')) {
-        out.push('물이 많아. 감정을 안 보여주고 계산해. 밤에 오는 연락이 다 진심은 아니야. 숨기는 재주가 있는 사주라, 들킬 때는 이미 다 끝나 있어.');
-      }
-      if (f.heavy.includes('토')) {
-        out.push('흙이 많아. 집착을 사랑으로 착각해. 붙잡는 게 아니라 눌러 앉히는 거야. 상대가 숨 쉬려고 하면 “너 변했어” 하는 쪽.');
-      }
-      if (f.heavy.includes('금')) {
-        out.push('칼 같은 사주야. 한 번 마음 접으면 안 돌아봐. 이별도 칼같이 해. 잔인한 게 아니라 원래 그렇게 생겼어.');
-      }
-      if (f.heavy.includes('목')) {
-        out.push('나무가 많아. 뻗어나가려는 기운이라 한 사람한테 오래 묶이는 걸 못 견뎌. 이 사주는 사랑보다 성장이 먼저야.');
-      }
-    } else {
-      if (f.jaeda) {
-        out.push(`${N}, 재다야. 돈 냄새 맡는 재주는 있는데 그 돈 앞에서 사람이 바뀌어. 같이 돈 벌면 네 몫만 세고 있어.`);
-      }
-      if (f.biHeavy) {
-        out.push(`${N}, 비겁이 과다해. 같은 기운끼리 부딪히는 사주야. 네가 잘되면 축하하면서 집에 가서 속으로 세는 타입. 질투를 인정하지 않는 게 더 무서워.`);
-      }
-      if (f.gwansal) {
-        out.push(`${N}, 관살혼잡이야. 책임이 두 갈래로 걸려서 급할 때 도와줄 것 같아도 자기 일 먼저 챙겨. 그게 배신은 아니야. 사주가 그래.`);
-      }
-      if (f.dowa) {
-        out.push(`${N}, 도화가 깔렸어. 사람 끄는 힘은 있는데 그게 이성 쪽으로도 새. 친구 사이에서 문제 되는 건 이거야.`);
-      }
-      if (f.yeokma) {
-        out.push(`${N}, 역마야. 약속 잡아놓고 갑자기 못 간다고 하는 쪽. 미안하다고는 하는데 다음에도 또 그래.`);
-      }
-      if (f.inHeavy) {
-        out.push(`${N}, 인성이 많아. 생각이 많고 말이 없어. 연락 끊기면 그게 잠수인지 바쁜 건지 평생 몰라.`);
-      }
-      if (f.sikHeavy) {
-        out.push(`${N}, 식상이 넘쳐. 말이 앞서고 약속이 가벼워. “다음에 꼭” 하는 말, 절반은 기억 안 해.`);
-      }
-      if (f.heavy.includes('화')) {
-        out.push(`${N}, 화가 넘쳐. 좋을 땐 확 들어오는데 화나면 말이 먼저 나가. 그 말이 너한테 오면 하루 종일 남아.`);
-      }
-      if (f.heavy.includes('수')) {
-        out.push(`${N}, 물이 많아. 속을 안 보여줘. 뒤에서 딴소리 나오는 게 이 사주야. 나쁜 뜻이 아니라 쌓아두다가 새는 거야.`);
-      }
-      if (f.heavy.includes('토')) {
-        out.push(`${N}, 흙이 많아. 고집에 질투까지 붙었어. 겉으론 찐친인데 속으론 너를 견제하고 있어.`);
-      }
-      if (f.heavy.includes('금')) {
-        out.push(`${N}, 칼 같은 사주. 정리할 땐 정리해. 손절 당할 쪽이 아니라 손절하는 쪽이야.`);
-      }
-      if (f.heavy.includes('목')) {
-        out.push(`${N}, 나무가 많아. 네 얘기 하다가 자기 얘기로 끝나. 악의는 없어. 근데 넌 서운해.`);
-      }
-    }
-
-    if (!out.length) {
-      out.push(mode === 'lover'
-        ? `${N}는 사주에 큰 사고 칠 구멍은 없어. 근데 무던한 사람이 제일 무서운 거 알아? 참다가 한 번에 가.`
-        : `${N}는 사주에 큰 구멍은 없어. 대신 무던한 사람이 제일 무서워. 참다가 한 번에 끊어.`);
-    }
-    return out.slice(0, 3);
-  }
-
-  /* 팩폭 뒤에 감싸주는 한 마디 (좋은 말) */
   const GOOD_CORE = {
     목: { core: '미루지 않는 추진력', sub: '네가 “해보자” 하면 진짜 해. 그게 사람을 끌어.' },
     화: { core: '분위기를 살리는 힘', sub: '네가 있으면 자리가 안 죽어. 그건 타고난 재능이야.' },
@@ -1414,35 +1322,6 @@
     const el = (alt !== undefined ? f.heavy[alt] : f.heavy[0]) || STEM_EL[P.saju.dayHanja[0]];
     return GOOD_CORE[el] || GOOD_CORE[STEM_EL[P.saju.dayHanja[0]]];
   }
-  function goodLine(P, f, mode, alt) {
-    const N = P.name;
-    const isM = P.gender === 'm';
-    const strengths = [];
-    if (f.dowa) strengths.push('눈에 띄는 매력');
-    if (f.yeokma) strengths.push('새로운 걸 끌고 오는 힘');
-    if (f.biHeavy) strengths.push('자기 색이 확실한 고집');
-    if (f.sikHeavy) strengths.push('말로 사람 웃기는 재주');
-    if (f.inHeavy) strengths.push('쉽게 흔들리지 않는 중심');
-    if (f.jaeda) strengths.push('돈 버는 감각');
-    if (f.gwansal) strengths.push('책임지는 힘');
-    const g = goodCore(P, f, alt);
-    const extra = strengths.length ? ` 거기에 ${strengths.slice(0, 2).join(', ')}까지 있으니까, 솔직히 반할 만해.` : '';
-    if (mode === 'lover') {
-      return `근데 좋은 말도 할게. ${J(N, '은', '는')} ${g.core}${josa(g.core, '이야', '야')}. ${g.sub}${extra} 이 사주는 사람을 오래 붙잡는 힘이 있어. 문제는 그 힘을 ${isM ? '자기 편하게만' : '확인받는 데만'} 쓴다는 거야.`;
-    }
-    return `좋은 말도 해야지. ${J(N, '은', '는')} ${g.core}${josa(g.core, '이야', '야')}. ${g.sub}${extra} 그래서 네가 이 사람을 못 끊는 거야. 나쁜 사람이면 끊었지.`;
-  }
-
-  /* 성욕 · 스킨십 · 속궁합 기질 */
-  function bedLine(P, f) {
-    const N = P.name;
-    if (f.heavy.includes('화')) return `${N}는 욕이 센 편이야. 뜨겁고 빠른데, 끝도 빨라. 상대가 아직인데 혼자 끝나 있으면 서운해할 거야.`;
-    if (f.heavy.includes('수')) return `${N}는 겉으로 조용한데 속은 깊어. 말보다 스킨십으로 확인하는 타입이고, 그래서 주변에서 “음흉하다”는 소리 들어. 틀린 말은 아니야.`;
-    if (f.heavy.includes('금')) return `${N}는 절제가 심해. 좋아도 티를 안 내니까 상대는 자기가 싫은 줄 알아. 문 열면 다른데, 열기까지가 오래 걸려.`;
-    if (f.heavy.includes('토')) return `${N}는 느린 대신 지구력이 있어. 한 번 열리면 오래 가. 대신 그게 습관이 되면 설렘이 사라져.`;
-    if (f.heavy.includes('목')) return `${N}는 새로움에 약해. 같은 방식이 반복되면 확 식어. 그래서 갑자기 차갑게 굴어.`;
-    return `${N}는 평균인데 상대 기분에 따라 확 달라져. 그래서 “어제랑 왜 달라” 소리 들어.`;
-  }
 
   /* 속궁합 케미 (두 사람 조합) */
   function bedPair(A, fA, B, fB, an) {
@@ -1450,67 +1329,161 @@
     const anyWater = fA.heavy.includes('수') || fB.heavy.includes('수');
     const anyEarth = fA.heavy.includes('토') || fB.heavy.includes('토');
     const bothDry = A.saju.lacking.includes('수') && B.saju.lacking.includes('수');
-    if (bothHot) return `속궁합은 <em>불꽃형</em>이야. 둘 다 뜨거워서 붙는 건 빠른데, 꺼지는 것도 빨라. 그래서 자주 짧게보다, 드물게 길게가 이 조합에 맞아. 서두르면 한 명만 만족하고 끝나.`;
-    if (anyWater && anyEarth) return `속궁합은 <em>느린 불꽃형</em>. 한 명은 천천히, 한 명은 급해. 첫 과제는 속도 맞추기야. 말로 물어봐. 눈치로 하다가 서운함만 쌓여.`;
-    if (anyWater) return `속궁합은 <em>깊은 물형</em>. 겉으론 조용한데 둘만 있으면 다르지? 이 조합은 말보다 스킨십이 먼저야. 다만 그게 애정인 줄 알고 대화를 건너뛰면 서운함이 쌓여.`;
-    if (bothDry) return `속궁합은 <em>건조한 편</em>이야. 둘 다 표현이 적어서 상대가 “나 싫은가” 생각해. 말로 확인해야 해. 스킨십보다 대화가 먼저인 조합이야.`;
-    return `속궁합은 <em>무난한 편</em>인데, 둘 다 먼저 말 안 해. 그래서 오해가 쌓여. “하고 싶을 때 말해” 이 한마디가 이 조합을 살려.`;
+    if (bothHot) return '속궁합은 불꽃형이야. 둘 다 뜨거워서 붙는 것도 빠른데 꺼지는 것도 빨라. 그래서 자주 짧게보다는 드물게 길게가 이 조합에 맞아. 서두르면 한 명만 만족하고 끝나거든.';
+    if (anyWater && anyEarth) return '속궁합은 느린 불꽃형이야. 한 명은 천천히, 한 명은 급해서 첫 과제가 속도 맞추기야. 눈치로 하다가는 서운함만 쌓이니까 말로 물어봐.';
+    if (anyWater) return '속궁합은 깊은 물형이야. 겉으론 조용한데 둘만 있으면 완전히 달라지지? 이 조합은 말보다 스킨십이 먼저야. 다만 그게 애정인 줄 알고 대화를 건너뛰면 서운함이 쌓여.';
+    if (bothDry) return '속궁합은 건조한 편이야. 둘 다 표현이 적어서 상대가 “나 싫은가” 하고 생각해. 말로 확인해 줘. 이 조합은 스킨십보다 대화가 먼저야.';
+    return '속궁합은 무난한 편인데, 둘 다 먼저 말을 안 해서 오해가 쌓여. “하고 싶을 때 말해” 이 한마디가 이 조합을 살려.';
   }
 
-  /* 음흉·속마음 */
-  function slyLine(P, f) {
-    const N = P.name;
-    if (f.heavy.includes('수') || f.inHeavy) return `그리고 ${N}는 속으로 다 계산해. 겉으론 웃는데 머릿속엔 이미 정리 끝났어. “음흉하다”는 소리 들으면 할 말 없을걸.`;
-    if (f.heavy.includes('화')) return `${N}는 반대야. 속을 다 보여줘. 그래서 싸울 때 나오는 말이 다 진심이야. 나쁜 건 없는데 무서운 거지.`;
-    if (f.heavy.includes('금')) return `${N}는 말을 아껴. 그래서 어디까지가 진심인지 아무도 몰라. 그게 ${N}의 무기이자 문제야.`;
-    return `${N}는 겉과 속이 반반이야. 좋게 말하면 신중하고, 나쁘게 말하면 눈치 봐.`;
+  /* ---------------- 카드 문구: 1번(나)에게 / 2번(상대)을 일러주기 ---------------- */
+  const CUTE = P => (P.gender === 'm' ? '오빠' : '언니');
+
+  /* 1번(나)에게 직접 말 거는 카드 */
+  function meCard(P, f, mode, other) {
+    const N = P.name, cute = CUTE(P), O = other.name;
+    const L = [];
+
+    if (mode === 'lover') {
+      if (f.gwansal) {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 관살혼잡이라, 남자 인연이 한 갈래로 안 오고 두 갈래로 꼬여. 그래서 마음이 정해지기도 전에 손부터 잡는 상황이 생겨. 그게 나쁜 게 아니라, 정리를 안 하면 결국 네가 양다리나 어장을 걸치는 쪽이 된다는 거야. “그냥 친한 오빠”라고 하면서 새벽에 답장하는 거, ${O}도 다 알고 있어.`);
+      } else if (f.mugwan) {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 관성이 하나도 없어. 이건 남자 인연이 없다는 뜻이 아니라, 남자를 그렇게 필요로 하지 않는다는 뜻이야. 그래서 네 마음이 남들보다 빨리 식어. 그리고 ${O} 입장에서는 그게 양다리처럼 보이는 거고.`);
+      } else if (f.jaeda && P.gender !== 'm') {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 재다야. 돈 버는 재주는 확실한데, 그만큼 사람 보는 눈이 계산적이야. 조건부터 보면 결국 네가 먼저 심심해져서 딴 데를 보게 돼. 그리고 그게 ${O}한테는 제일 안 보이는 위험인 거지.`);
+      } else if (f.mujae) {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 재성이 아예 없어. 여자한테 무관심한 게 아니라 귀찮아하는 쪽이야. 그래서 만나놓고도 어느 날 갑자기 연락을 놓아. ${O} 입장에서는 그게 바람보다 더 미치는 거야.`);
+      } else if (f.jaeda) {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 재성이 넘쳐서 이성 기운이 따라붙어. 네가 마음을 꽉 잡고 있으면 괜찮은데, 조금만 느슨해지면 밖에서 눈이 돌아가는 팔자야. ${O}가 신경을 써야 하는 이유가 여기에 있어.`);
+      } else {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 바람끼로는 조용한 사주야. 대신 심심하면 마음이 먼저 가. 그게 ${O}한테는 제일 안 보이는 위험인 거지.`);
+      }
+      if (f.dowa) L.push(`그리고 ${N}한테는 도화가 깔려 있어. 사람 눈에 잘 띄는 매력인데, 이건 죄가 아니야. 문제는 네가 그걸 즐기기 시작할 때야. 네 주변에 늘 누가 있다는 걸 ${O}도 알고 있으니까, 그때부터 불안해지는 거야.`);
+      if (f.yeokma) L.push('역마도 있어. 가만히 못 있는 사주라 연락 텀이 자꾸 길어져. 바쁜 게 아니라 정신이 다른 데 가 있는 건데, 네가 “바빠서”라고 하면 쟤는 못 믿어.');
+      if (f.heavy.includes('화')) L.push('화가 과다해서 불이 붙으면 앞뒤를 안 봐. 시작은 뜨겁고 끝은 재로 남지. 네가 환승이별을 한다면 그 이유는 여기 있어.');
+      if (f.heavy.includes('수')) L.push('물이 많아서 감정을 안 보여주고 속으로 계산해. 그래서 주변에서 너를 음흉하다고 느껴. 틀린 말은 아니야. 들킬 때쯤엔 이미 네 안에서 정리가 끝나 있거든.');
+      if (f.heavy.includes('토')) L.push('흙이 많아서 집착을 사랑으로 착각하는 쪽도 너야. 확인을 안 하면 불안해지고, 결국 폰을 보게 되는 것도 너고.');
+      if (f.heavy.includes('금')) L.push('칼 같은 사주라 한 번 마음 접으면 안 돌아봐. 이별도 칼같이 해. 그래서 쟤가 더 붙잡는 거야.');
+      if (f.heavy.includes('목')) L.push('나무가 많아서 뻗어나가려는 기운이 강해. 한 사람한테 오래 묶이는 걸 못 견디는 사주라, 사랑보다 성장이 먼저야.');
+    } else {
+      if (f.biHeavy) {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 비겁이 과다해서 같은 기운끼리 부딪히는 사주야. ${O}가 잘되면 축하하면서도 집에 가서 속으로 세는 게 너야. 그걸 인정하지 않는 게 더 무서운 거야.`);
+      } else if (f.jaeda) {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 재다야. 돈 냄새 맡는 재주는 확실한데, 그 돈 앞에서 사람이 바뀌어. ${O}랑 돈 얘기가 나오면 네가 먼저 계산기를 두드리게 돼.`);
+      } else if (f.inHeavy) {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 인성이 많아서 생각이 많고 말이 없어. 연락이 끊기면 그게 잠수인지 바쁜 건지 ${O}는 평생 모를 거야.`);
+      } else {
+        L.push(`먼저 ${cute} 사주부터 볼게. ${N}는 뒤에서 딴소리 안 해. 대신 참다가 한 번에 끊어. 그래서 ${O}는 네가 언제 화난 건지도 몰라.`);
+      }
+      if (f.dowa) L.push(`그리고 ${N}한테는 도화가 깔려 있어. 사람 끄는 힘은 좋은데, 그게 이성 쪽으로도 새. ${O}랑 사이에 이성 문제가 끼면 네가 손해 보는 쪽이야.`);
+      if (f.yeokma) L.push('역마도 있어. 약속 잡아놓고 못 간다고 하는 쪽이 너야. 미안하다고는 하는데 다음에도 또 그래.');
+      if (f.sikHeavy) L.push('식상이 넘쳐서 말이 앞서고 약속이 가벼워. “다음에 꼭”이라고 한 말, 절반은 네가 기억 못 해.');
+      if (f.heavy.includes('수')) L.push('물이 많아서 속을 안 보여줘. 뒤에서 딴소리 나오는 게 너야. 나쁜 뜻이 아니라 쌓아두다가 한 번에 새는 거지.');
+      if (f.heavy.includes('화')) L.push('화가 넘쳐서 좋을 땐 확 들어오는데, 화나면 말이 먼저 나가. 그 말이 쟤한테 가면 하루 종일 남아.');
+      if (f.heavy.includes('토')) L.push('흙이 많아서 고집에 질투까지 붙었어. 겉으론 찐친인데 속으론 쟤를 견제하고 있는 게 너야.');
+      if (f.heavy.includes('금')) L.push('칼 같은 사주라 정리할 땐 정리해. 이 관계에서 손절하는 쪽은 너야.');
+      if (f.heavy.includes('목')) L.push('나무가 많아서 네 얘기 하다가 결국 네 얘기로 끝나. 악의는 없는데 쟤는 서운해.');
+    }
+
+    if (!L.length) {
+      L.push(mode === 'lover'
+        ? `${cute} 사주엔 큰 사고 칠 구멍은 없어. 근데 무던한 사람이 제일 무서운 거 알아? 참다가 한 번에 가는 거야.`
+        : `${cute} 사주엔 큰 구멍은 없어. 대신 무던한 사람이 제일 무서워. 참다가 한 번에 끊는 게 너야.`);
+    }
+    return L.slice(0, 3);
   }
 
-  /* 연인 — 사람별 바람 팩폭 한 줄 */
-  function cheatSpice(P, f, r) {
+  /* 2번(상대)을 1번에게 일러주는 카드 */
+  function otherCard(P, f, mode, me) {
+    const N = P.name, M = me.name;
     const isM = P.gender === 'm';
-    const N = P.name;
-    if (isM && f.jaeda) {
-      return `야, ${N}. 네가 제일 조심해야 해. 재성이 넘쳐서 여자 기운이 따라붙어. 연락 텀 길어지면 그 사이에 딴생각 품는 게 이 사주야. 술자리에서 “여자 없어?” 이 말 나오면 이미 각 와 있어.`;
+    const L = [];
+
+    if (mode === 'lover') {
+      if (isM && f.jaeda) {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 재성, 그러니까 여자 기운이 ${f.jaeCnt}개야. 이게 넘치면 밖에서 눈이 돌아가. 나쁜 놈이라서가 아니라 사주가 그렇게 생겨서, 연락 텀이 길어지면 그 사이에 딴생각을 품는다는 거야. “바빠서 못 봤어”가 세 번 나오면 그건 바쁜 게 아니야.`);
+      } else if (isM && f.mujae) {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 재성이 없어. 바람이 아니라 그냥 사람이 귀찮은 거야. 그래서 연락이 끊기고, 끊긴 사이에 ${M}가 미쳐. 쟤한테는 잠수가 바람보다 나빠.`);
+      } else if (!isM && f.gwansal) {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 관살혼잡이라 남자가 두 갈래로 꼬여. 쟤가 정리를 안 하면 ${M}가 어장에 걸치는 쪽이 돼. “그냥 친한 오빠”라고 하면서 새벽에 답장하는 애야.`);
+      } else if (!isM && f.mugwan) {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 관성이 없어서 남자를 필요로 하지 않아. 마음이 빨리 식는 애라, ${M}가 아무리 잘해도 쟤 안에서 정리가 끝나면 그걸로 끝이야.`);
+      } else if (f.dowa) {
+        L.push(`이제 ${N} 사주 봐라. 쟤한테는 이성이 계속 붙어. 도화가 그렇거든. 문제는 쟤가 그걸 막는 게 아니라 즐긴다는 거야. 즐기는 순간 ${M}는 불안해져.`);
+      } else {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 바람 끼가 크게 박힌 편은 아니야. 근데 ${f.yeokma ? '역마' : '화'} 때문에 밖에서 만나는 자리가 많아. 사고는 늘 그 자리에서 나는 거지.`);
+      }
+      if (f.yeokma) L.push(`쟤는 역마라 한자리에 못 있어. 약속 잡아놓고 갑자기 못 간다고 하는 쪽이 쟤야. ${M}가 기다린 시간이 아까운 거지.`);
+      if (f.heavy.includes('화')) L.push('쟤는 화가 과다해서 불이 붙으면 앞뒤를 안 봐. 시작은 뜨겁고 끝은 재로 남지. 환승이별은 대개 쟤 같은 사주에서 나와.');
+      if (f.heavy.includes('수')) L.push('쟤는 물이 많아서 감정을 안 보여주고 계산해. 밤에 오는 연락이 다 진심은 아니야. 들킬 때쯤엔 이미 마음 정리가 끝나 있는 애야.');
+      if (f.heavy.includes('토')) L.push(`쟤는 흙이 많아서 집착을 사랑으로 착각해. ${M}를 붙잡는 게 아니라 눌러 앉히려고 해. 숨 쉬려고 하면 “너 변했어”라고 하는 쪽이 쟤야.`);
+      if (f.heavy.includes('금')) L.push('쟤는 칼 같은 사주라 한 번 마음 접으면 안 돌아봐. 이별도 칼같이 해. 그게 쟤의 냉정함이야.');
+      if (f.heavy.includes('목')) L.push('쟤는 나무가 많아서 뻗어나가려는 기운이 강해. 한 사람한테 오래 묶이는 걸 못 견뎌. 쟤는 사랑보다 자기 성장이 먼저야.');
+    } else {
+      if (f.biHeavy) {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 비겁이 과다해서, 겉으론 찐친인데 속으론 질투하는 애야. ${M}가 잘되면 축하하면서도 집에 가서 기분 나빠해. 그 표정을 한 번 봤다면 이미 늦은 거야.`);
+      } else if (f.jaeda) {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 재다야. 돈 앞에서 사람이 바뀌어. ${M}랑 돈 얘기가 나오면 쟤가 먼저 계산기를 두드려.`);
+      } else if (f.inHeavy) {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 인성이 많아서 말이 없어. ${M}가 뭘 잘못했는지도 모른 채 연락이 끊길 거야. 쟤는 잠수로 손절하는 애야.`);
+      } else {
+        L.push(`이제 ${N} 사주 봐라. 쟤는 뒤에서 딴소리 안 해. 대신 참다가 한 번에 끊어. 그게 ${M}한테는 더 무서운 거야.`);
+      }
+      if (f.dowa) L.push(`쟤한테는 늘 이성이 붙어. 그래서 둘 사이에 이성 문제가 끼면 ${M}가 손해 보는 쪽이야.`);
+      if (f.yeokma) L.push('쟤는 역마라 약속 잡아놓고 못 간다고 해. 미안하다고는 하는데 다음에도 또 그래.');
+      if (f.sikHeavy) L.push('쟤는 식상이 넘쳐서 말이 앞서고 약속이 가벼워. “다음에 꼭”이라는 말, 절반은 기억도 못 해.');
+      if (f.heavy.includes('수')) L.push('쟤는 물이 많아서 속을 안 보여줘. 그래서 뒤에서 딴소리 나오는 게 쟤야. 쌓아두다가 한 번에 새는 타입이지.');
+      if (f.heavy.includes('화')) L.push('쟤는 화가 넘쳐서 좋을 땐 확 들어오는데, 화나면 말이 먼저 나가. 그 말이 한 번 나오면 오래 남아.');
+      if (f.heavy.includes('토')) L.push('쟤는 흙이 많아서 고집에 질투까지 붙었어. 겉으론 웃으면서 속으론 너를 견제해.');
+      if (f.heavy.includes('금')) L.push('쟤는 칼 같은 사주라 정리할 땐 정리해. 이 관계에서 손절하는 쪽은 쟤야.');
+      if (f.heavy.includes('목')) L.push('쟤는 나무가 많아서 네 얘기 하다가 결국 자기 얘기로 끝나. 악의는 없는데 서운해지는 건 너야.');
     }
-    if (isM && f.mujae) {
-      return `${N}는 바람이 아니야. 그냥 사람이 귀찮아. 그래서 연락이 끊기고, 그 끊긴 사이에 상대가 미쳐. 잠수가 바람보다 나빠.`;
+
+    if (!L.length) {
+      L.push(mode === 'lover'
+        ? `${N}는 큰 사고 칠 구멍은 없어. 근데 무던한 애가 제일 무서운 거 알아? 참다가 한 번에 가.`
+        : `${N}는 큰 구멍은 없어. 대신 무던한 애가 제일 무서워. 참다가 한 번에 끊어.`);
     }
-    if (!isM && f.gwansal) {
-      return `야, ${N}. 관살혼잡이야. 남자가 두 갈래로 꼬여. 언니가 정리 안 하면 양다리·어장 걸치는 쪽이 돼. “그냥 친한 오빠” 소리 하면서 새벽에 답장하는 거, 상대는 이미 알고 있어.`;
-    }
-    if (!isM && f.pyeonGwanCnt >= 2) {
-      return `언니 ${N}, 편관이 많아. 이미 누가 있는 남자한테 끌리는 사주야. 그게 설렘이라고 착각하지 마. 그 남자는 널 안 고를 확률이 높아.`;
-    }
-    if (f.dowa) {
-      return `${N}한테는 이성이 계속 붙어. 도화가 그렇거든. 문제는 그걸 막는 게 아니라 본인이 즐긴다는 거야. 즐기는 순간 상대는 불안해져.`;
-    }
-    if (f.heavy.includes('화')) {
-      return `${N}는 화가 넘쳐서 시작이 빠르고 끝도 빠르다. 이별하고 다음 사람 만나기까지 한 달이면 충분한 사주야. 그게 환승으로 보여.`;
-    }
-    if (f.heavy.includes('수')) {
-      return `${N}는 숨기는 재주가 있어. 거짓말을 잘하는 게 아니라 안 말하는 거야. 들킬 때는 이미 다 끝나 있어.`;
-    }
-    if (f.yeokma) {
-      return `${N}는 역마라 밖에 나가 있어. 사고는 늘 그 자리에서 나. 만나는 사람이 많다는 게 죄는 아닌데, 그걸 숨기면 그때부터 죄야.`;
-    }
-    return `${N}는 사주에 바람 기운은 없어. 근데 이 조합은 유혹이 들어와. 안 흔들리는 게 아니라 안 만나는 거야.`;
+    return L.slice(0, 3);
   }
 
-  /* 우정 — 사람별 이용·질투 팩폭 한 줄 */
-  function friendSpice(P, f, other) {
+  /* 성욕 · 스킨십 (1번에게 / 2번을 일러주기) */
+  function bedMe(P, f) {
+    if (f.heavy.includes('화')) return '네 몸 쪽 기질은 뜨겁고 빠른 편이야. 시작도 끝도 빨라서, 쟤가 아직인데 혼자 끝나 있으면 서운해할 거야. 그게 쌓이면 애정 문제로 번져.';
+    if (f.heavy.includes('수')) return '네 몸 쪽 기질은 느리고 깊은 편이야. 말보다 스킨십으로 확인하고 싶어 해. 그래서 쟤가 “네 속을 모르겠다”고 하는 거야.';
+    if (f.heavy.includes('금')) return '넌 절제가 심해서 좋아도 티를 안 내. 그래서 쟤는 네가 싫은 줄 알아. 문 열면 완전히 다른데, 열기까지가 오래 걸리는 타입이야.';
+    if (f.heavy.includes('토')) return '넌 느린 대신 지구력이 있어. 한 번 열리면 오래 가. 문제는 그게 습관이 되면 설렘이 사라진다는 거야.';
+    if (f.heavy.includes('목')) return '넌 새로움에 약해서 같은 방식이 반복되면 확 식어. 그래서 갑자기 차갑게 굴어.';
+    return '넌 평균인데 쟤 기분에 따라 확 달라져. 그래서 “어제랑 왜 달라”는 소리를 듣는 거야.';
+  }
+
+  function bedOther(P, f) {
     const N = P.name;
-    const O = other || '너';
-    if (f.jaeda) return `${N}는 돈 얘기 나오면 눈이 바뀌어. 평소엔 잘해. 근데 계산대 앞에서 사람이 달라지는 게 이 사주야.`;
-    if (f.biHeavy) return `${N}는 겉으론 찐친인데 속으론 질투해. 특히 ${O}가 잘되면 축하하면서 집에 가서 기분 나빠해. 그 표정을 한 번 봤다면 이미 늦은 거야.`;
-    if (f.inHeavy) return `${N}는 말이 없어. 그래서 네가 뭘 잘못했는지도 모른 채 연락이 끊겨. 이 사주는 잠수로 손절해.`;
-    if (f.sikHeavy) return `${N}는 말이 앞서. “내가 다 해줄게” 하고 절반은 안 해. 나쁜 사람이 아니라 약속이 가벼운 거야.`;
-    if (f.dowa) return `${N}한테는 늘 이성이 붙어. 그래서 둘 사이에 이성 문제가 끼면 100% 너가 손해 보는 쪽이야.`;
-    if (f.gwansal) return `${N}는 자기 일이 급해지면 네 연락을 안 받아. 그게 배신은 아니야. 사주가 그래.`;
-    if (f.yeokma) return `${N}는 약속 잡아놓고 못 간다고 해. 미안하다고는 하는데 다음에도 또 그래.`;
-    if (f.heavy.includes('수')) return `${N}는 속을 안 보여줘. 그래서 뒤에서 딴소리 나오는 게 이 사주야.`;
-    if (f.heavy.includes('화')) return `${N}는 화나면 말이 먼저 나가. 그 말이 너한테 오면 하루 종일 남아.`;
-    return `${N}는 뒤에서 딴소리 안 해. 대신 참다가 한 번에 끊어. 그게 더 무서운 거야.`;
+    if (f.heavy.includes('화')) return `쟤는 욕이 센 편이야. 뜨겁고 빠른데 끝도 빨라. ${N}가 아직인데 혼자 끝나 있으면 서운해할 거야.`;
+    if (f.heavy.includes('수')) return '쟤는 겉으론 조용한데 속은 깊어. 말보다 스킨십으로 확인하는 타입이라 주변에서 음흉하다는 소리를 들어. 틀린 말은 아니야.';
+    if (f.heavy.includes('금')) return '쟤는 절제가 심해서 좋아도 티를 안 내. 그래서 너는 자기가 싫은 줄 알아. 문 열면 다른데, 열기까지가 오래 걸려.';
+    if (f.heavy.includes('토')) return '쟤는 느린 대신 지구력이 있어. 한 번 열리면 오래 가. 대신 그게 습관이 되면 설렘이 사라져.';
+    if (f.heavy.includes('목')) return '쟤는 새로움에 약해서 같은 방식이 반복되면 확 식어. 그래서 갑자기 차갑게 굴어.';
+    return '쟤는 평균인데 네 기분에 따라 확 달라져. 그래서 “어제랑 왜 달라”는 소리를 듣는 거야.';
+  }
+
+  /* 좋은 말 (1번에게 / 2번을 일러주기) */
+  function warmMe(P, f, mode, other) {
+    const g = goodCore(P, f, 0);
+    const O = other.name;
+    if (mode === 'lover') {
+      return `근데 네 장점도 말해야지. ${CUTE(P)} 진짜 무기는 ${g.core}${josa(g.core, '이야', '야')}. ${g.sub} ${O}가 괜히 네 곁에 붙어 있는 게 아니야. 문제는 그 힘을 확인받는 데만 쓴다는 거지.`;
+    }
+    return `좋은 말도 해야지. 네 진짜 무기는 ${g.core}${josa(g.core, '이야', '야')}. ${g.sub} ${O}가 널 못 끊는 이유가 바로 그거야. 나쁜 사람이면 끊었겠지.`;
+  }
+
+  function warmOther(P, f, mode, me) {
+    const g = goodCore(P, f, 1);
+    const M = me.name;
+    if (mode === 'lover') {
+      return `근데 ${P.name} 좋은 점도 짚어줄게. 쟤는 ${g.core}${josa(g.core, '가', '가')} 있어. ${g.sub} 그래서 네가 괜히 못 놓는 거야.`;
+    }
+    return `그래도 ${P.name} 좋은 점은 있어. 쟤는 ${g.core}${josa(g.core, '가', '가')} 있어. ${g.sub} 그래서 ${M}가 이 관계를 못 끊는 거야.`;
   }
 
   /* ---------------- 궁합 결과 만들기 ---------------- */
@@ -1520,6 +1493,7 @@
     const rA = riskFor(A, fA), rB = riskFor(B, fB);
     const rng = rngFrom(`${A.birth}|${A.time}|${B.birth}|${B.time}|${mode}|${an.score}`);
     const m = mode === 'lover' ? 'l' : 'f';
+    const cuteA = CUTE(A);
 
     const ctx = {
       A: A.name, B: B.name,
@@ -1537,32 +1511,17 @@
     const hasHae = an.zhis.some(z => z.key === 'hae');
     const hasHap = an.zhis.some(z => z.key === 'yukhap' || z.key === 'samhap') || an.gan.key === 'hap';
 
-    const X = an.leakA >= an.leakB ? A.name : B.name;
-    const Y = X === A.name ? B.name : A.name;
-    const Acheat = rA.cheat >= rB.cheat ? A : B;
-    const Bcheat = Acheat === A ? B : A;
-
     const ch1 = [
-      `${A.name}, ${B.name}. 둘 다 손 내려놔. 동자가 봤어. <em>${an.score}점</em>. 이름 붙이면 딱 <em>${nick}</em>.`,
+      `${cuteA}, 오늘 주인공은 너야. ${B.name}는 옆에서 듣기만 해. 동자가 둘 다 봤는데, <em>${an.score}점</em>이야. 이름 붙이면 딱 <em>${nick}</em>.`,
       fillTpl(GAN_COPY[an.gan.key][m], ctx),
       fillTpl(ZHI_COPY[zhiKey][m], ctx),
       fillTpl(BAND_LINE[mode][an.band], ctx)
     ];
 
-    const dxFor = (P, f, alt) => {
-      const spicy = personSpice(P, f, mode);
-      if (f.heavy.includes('수') || f.inHeavy) {
-        const sly = slyLine(P, f);
-        if (!spicy.some(s => s.indexOf('숨기') >= 0 || s.indexOf('속을 안') >= 0)) spicy.push(sly);
-      }
-      return {
-        person: P, flags: f,
-        lines: spicy.slice(0, 3),
-        bed: mode === 'lover' ? bedLine(P, f) : '',
-        warm: goodLine(P, f, mode, alt)
-      };
-    };
-    const dx = [dxFor(A, fA, 0), dxFor(B, fB, 1)];
+    const dx = [
+      { role: 'me', person: A, flags: fA, lines: meCard(A, fA, mode, B), bed: mode === 'lover' ? bedMe(A, fA) : '', warm: warmMe(A, fA, mode, B) },
+      { role: 'other', person: B, flags: fB, lines: otherCard(B, fB, mode, A), bed: mode === 'lover' ? bedOther(B, fB) : '', warm: warmOther(B, fB, mode, A) }
+    ];
 
     let ch3, ch4, ch5, t3, t4, t5;
     if (mode === 'friend') {
@@ -1570,57 +1529,52 @@
       t4 = '돈 · 비밀, 믿어도 돼?';
       t5 = '손절 주의 포인트';
 
-      /* CH.3 — 동업/일 */
       const work = [];
       if (hasChung || hasHyeong || an.moneyTrust < 52) {
-        work.push(`결론부터. 둘이 동업하면 <em>100% 손절 각</em>이야. 일은 되는데 돈 계산에서 반드시 틀어져. 한 명은 “이 정도 했으면 됐지” 하고, 다른 한 명은 영수증까지 들고 와. 그때 사이 끝나.`);
+        work.push(`결론부터 말할게. 너랑 ${B.name}가 동업하면 <em>100% 손절 각</em>이야. 일은 되는데 돈 계산에서 반드시 틀어져. 한 명은 “이 정도 했으면 됐지”라고 하고, 다른 한 명은 영수증까지 들고 오거든. 그때 사이가 끝나는 거야.`);
       } else if (an.gan.key === 'give' || an.gan.key === 'take') {
         const maker = an.gan.key === 'give' ? A.name : B.name;
         const taker = an.gan.key === 'give' ? B.name : A.name;
-        work.push(`같이 일하면 ${maker}가 다 하고 ${taker}가 이름 가져가. ${taker}는 억울할 것도 없어. ${maker}가 알아서 하니까. 문제는 ${maker}가 언젠가 계산하기 시작한다는 거야. 그날이 동업의 끝이야.`);
+        work.push(`같이 일하면 ${maker}가 다 하고 ${taker}가 이름을 가져가. ${taker}는 억울할 것도 없어. ${maker}가 알아서 하니까. 문제는 ${maker}가 언젠가 계산하기 시작한다는 거고, 그날이 동업의 끝이야.`);
       } else if (an.gan.key === 'same') {
-        work.push('둘 다 앞에 나서려고 해서 회의가 안 끝나. 시작 전에 “이번엔 누가 결정”만 정해. 안 정하면 일은 반만 되고 사이는 다 망가져.');
+        work.push('너랑 쟤는 둘 다 앞에 나서려고 해서 회의가 안 끝나. 시작 전에 “이번엔 누가 결정할지”만 정해 두면 훨씬 편해져. 그걸 안 정하면 일은 반만 되고 사이는 다 망가져.');
       } else {
-        work.push(`같이 일하면 ${A.name}가 밀어붙이고 ${B.name}가 받아주는 구조야. ${A.name}가 아이디어, ${B.name}가 마무리면 딱이야. 근데 ${A.name}가 마무리까지 떠안으면 둘 다 터져.`);
+        work.push(`같이 일하면 ${A.name}가 밀어붙이고 ${B.name}가 받아주는 구조야. 네가 아이디어를 내고 쟤가 마무리하면 딱인데, 네가 마무리까지 떠안으면 둘 다 터져.`);
       }
-      work.push(friendSpice(A, fA, B.name));
-      work.push(friendSpice(B, fB, A.name));
-      work.push('그래서 규칙은 딱 셋. 역할 나누기, 돈 반반, 기록 남기기. 이 셋 중 하나라도 안 지키면 동업은 안 하는 게 맞아.');
-      work.push(`좋은 말도 할게. 둘은 웃음 코드가 비슷해서 같이 있으면 시간이 빨라. 그건 돈으로 못 사는 거야. 그 웃음만 지키면 이 관계는 오래 가.`);
-      work.push('동자 결론. 둘이 같이 벌이는 일은 “작게, 짧게, 문서로” 해. 크게 벌이면 사이가 먼저 죽어.');
+      work.push(`그래도 너랑 쟤는 웃음 코드가 비슷해서 같이 있으면 시간이 금방 가. 그건 돈으로 못 사는 거야. 그 웃음만 지키면 이 관계는 오래 갈 거고.`);
+      work.push('그래서 규칙은 딱 셋이야. 역할 나누기, 돈 반반, 기록 남기기. 이 셋 중에 하나라도 못 지킬 것 같으면 동업은 안 하는 게 맞아.');
+      work.push('동자 결론은 이거야. 둘이 같이 벌이는 일은 작게, 짧게, 문서로 해. 크게 벌이면 사이가 먼저 죽어.');
 
-      /* CH.4 — 돈·비밀 */
       const money = [];
       if (hasChung || an.moneyTrust < 52) {
-        money.push(`돈 얘기 나오면 사이 흔들려. 같이 사업하지 마. 빌려주면 못 받을 사이야. ${X}는 갚을 생각은 있는데 순서가 늘 뒤야. 그게 더 미치게 해.`);
+        money.push(`돈 얘기만 나오면 사이가 흔들려. 쟤랑 사업은 하지 마. 빌려주면 못 받을 사이야. ${B.name}는 갚을 생각은 있는데 순서가 늘 뒤에 있어서, 그게 더 미치게 만들거든.`);
       } else if (hasHae) {
-        money.push(`돈은 각자. 특히 ${X}는 말 안 한 금액을 기억하고 있어. 나중에 “너 그때”로 나와. 그때 네가 얼마나 당황하는지 봐.`);
+        money.push(`돈은 각자 관리하는 게 좋아. 특히 ${B.name}는 말 안 한 금액을 기억하고 있어. 나중에 “너 그때”로 나오니까, 그때 네가 얼마나 당황하는지 봐.`);
       } else if (hasHap) {
-        money.push('돈은 오히려 잘 맞아. 한 명이 벌고 한 명이 관리하면 되는데, 관리하는 쪽을 먼저 정해야 해. 안 정하면 둘 다 손해 보고 서로 원망해.');
+        money.push('돈은 오히려 잘 맞는 편이야. 한 명이 벌고 한 명이 관리하면 되는데, 관리하는 쪽을 먼저 정해 둬. 그걸 안 정하면 둘 다 손해 보고 서로 원망하게 돼.');
       } else {
-        money.push('돈은 작게, 자주. 큰돈 한 번에 엮이면 사이가 돈이 돼. 그때부터는 친구가 아니야. 채권자랑 채무자야.');
+        money.push('돈은 작게, 자주 주고받는 게 안전해. 큰돈을 한 번에 엮으면 사이가 돈이 돼. 그때부터는 친구가 아니라 채권자와 채무자야.');
       }
-      money.push(`맨날 ${X}가 이용만 하고 급할 땐 잠수 탈 상이야. 평소엔 잘해. 그런데 네가 진짜 급할 때 연락 안 받는 게 ${X}야. 그때 너는 이 관계를 다시 계산하게 돼.`);
       money.push(an.secretTrust >= 65
-        ? `${Y}는 비밀을 지켜. 근데 지킨 채로 너를 평가해. 그러니까 아무 말이나 하지 마.`
-        : `${Y}한테 비밀을 말하지 마. 술 한 잔에 다 나와. 나쁜 사람이라서가 아니라 입이 가벼운 사주야. 그리고 그 비밀은 반드시 너한테 돌아와.`);
-      money.push(`결론. 비밀 신뢰도 <em>${an.secretTrust}%</em>, 돈 신뢰도 <em>${an.moneyTrust}%</em>. 비밀은 반만, 돈은 문서 없이는 0이야.`);
+        ? '비밀은 쟤가 잘 지키는 편이야. 근데 지킨 채로 너를 평가해. 그러니까 아무 말이나 다 하지는 마.'
+        : '비밀은 쟤한테 말하지 마. 술 한 잔에 다 나와. 나쁜 애라서가 아니라 입이 가벼운 사주야. 그리고 그 비밀은 반드시 너한테 돌아온다고 봐.');
+      money.push(`그리고 솔직히 말하면, 맨날 쟤가 이용만 하고 급할 때 잠수 타는 상이야. 평소엔 잘해 주는데, 네가 진짜 급할 때 연락을 안 받는 게 ${B.name}야. 그때 너는 이 관계를 다시 계산하게 돼.`);
+      money.push(`결론은 이거야. 비밀 신뢰도 <em>${an.secretTrust}%</em>, 돈 신뢰도 <em>${an.moneyTrust}%</em>. 비밀은 반만 믿고, 돈은 문서 없이는 0으로 생각해.`);
 
-      /* CH.5 — 손절 */
       const cut = [];
       const triggers = [];
-      if (hasChung) triggers.push('약속 시간. 둘 다 이거에 예민해. 한 번은 웃고 두 번은 선 넘어.');
-      if (hasHyeong) triggers.push(`뒷담. ${X}가 남한테 하는 말이 너한테도 돌아와. 그리고 그 말은 대개 사실이야.`);
+      if (hasChung) triggers.push('약속 시간. 둘 다 이거에 예민해서 한 번은 웃고 두 번은 선을 넘어.');
+      if (hasHyeong) triggers.push(`뒷담. 쟤가 남한테 하는 말이 너한테도 돌아오거든. 그리고 그 말은 대개 사실이야.`);
       if (hasHae) triggers.push('공동 지인, 아니면 이성 문제. 여기서 한 번 깨지면 복구가 안 돼.');
-      if (an.gan.key === 'press' || an.gan.key === 'pressed') triggers.push('돈 빌려주기. 한 번 빌려주면 관계가 바뀌어. 친구에서 채권자가 돼.');
-      if (hasHap) triggers.push('의존. 둘이 너무 붙으면 한 명이 다른 친구를 다 잃어. 그때 서운함이 시작돼.');
-      if (!triggers.length) triggers.push(`서로의 연애. ${X}가 애인 얘기를 안 하는 순간부터 어긋나.`);
+      if (an.gan.key === 'press' || an.gan.key === 'pressed') triggers.push('돈 빌려주기. 한 번 빌려주면 관계가 바뀌어서, 친구에서 채권자가 돼.');
+      if (hasHap) triggers.push('의존. 둘이 너무 붙으면 네가 다른 친구를 다 잃어. 그때 서운함이 시작돼.');
+      if (!triggers.length) triggers.push(`서로의 연애. 쟤가 애인 얘기를 안 하는 순간부터 어긋나기 시작해.`);
       cut.push(`손절 트리거는 이거야. ${triggers.slice(0, 2).join(' ')}`);
-      cut.push(`진짜 경고는 따로 있어. ${X}는 지금 너한테 잘해. 근데 네가 ${X}보다 잘되면 그 순간 표정이 바뀌어. 그 표정을 봤다면 이미 늦은 거야.`);
+      cut.push('진짜 경고는 따로 있어. 쟤는 지금 너한테 잘해. 근데 네가 쟤보다 잘되면 그 순간 표정이 바뀌어. 그 표정을 봤다면 이미 늦은 거야.');
       cut.push(an.score >= 72
-        ? '그래도 이 궁합이면 손절까지 갈 일은 잘 없어. 싸워도 다시 붙어. 대신 “미안”을 아끼지 마. 그거 하나로 10년 더 가.'
+        ? '그래도 이 궁합이면 손절까지 갈 일은 잘 없어. 싸워도 다시 붙으니까. 대신 “미안”을 아끼지 마. 그거 하나로 10년은 더 가.'
         : '지금 그 서운한 거, 그때그때 말해. 쌓아두면 어느 날 연락 끊고 끝나. 그게 제일 흔한 결말이야.');
-      cut.push('동자 결론. 손절은 안 해도 돼. 대신 선 하나는 그어. 그 선을 넘는 순간이 오면 미련 없이 정리해. 그게 너를 지키는 거야.');
+      cut.push('동자 결론. 손절은 안 해도 돼. 대신 선 하나는 그어 둬. 그 선을 넘는 순간이 오면 미련 없이 정리하는 거야. 그게 너를 지키는 방법이야.');
 
       ch3 = work; ch4 = money; ch5 = cut;
     } else {
@@ -1628,80 +1582,69 @@
       t4 = '싸우는 패턴 · 바람기 주의보';
       t5 = '오래 가는 비결';
 
-      /* CH.3 — 첫인상 */
       const first = [];
       if (an.gan.key === 'hap') {
-        first.push(`${A.name}는 ${B.name}를 처음 봤을 때 이유 없이 눈이 갔을 거야. ${B.name}도 부인하지 마. 그게 천간합의 힘이야. 설명이 안 되는 끌림은 대개 이거 때문이야.`);
+        first.push(`너, ${B.name} 처음 봤을 때 이유 없이 눈이 갔지? 쟤도 부인 못 해. 그게 천간합의 힘이야. 설명이 안 되는 끌림은 대개 이거 때문이거든.`);
       } else if (an.gan.key === 'give' || an.gan.key === 'take') {
         const first1 = an.gan.key === 'give' ? A.name : B.name;
         const second = an.gan.key === 'give' ? B.name : A.name;
-        first.push(`먼저 다가간 쪽은 ${first1}야. ${second}는 그때 그 마음보다 지금 편한 게 커졌어. 그래서 ${first1}가 서운해. 이 구조는 사랑이 식어서가 아니라 당연해져서 흔들려.`);
+        first.push(`먼저 다가간 쪽은 ${first1}야. ${second}는 그때 그 마음보다 지금 편한 게 더 커졌어. 그래서 ${first1}가 서운한 거야. 이 구조는 사랑이 식어서가 아니라 당연해져서 흔들려.`);
       } else if (an.gan.key === 'same') {
-        first.push('닮은 사람끼리 끌린 케이스야. 처음엔 “이 사람은 나를 이해해”였는데, 지금은 “왜 나랑 똑같이 굴어”야. 끌림과 짜증의 재료가 같아.');
+        first.push('너랑 쟤는 닮은 사람끼리 끌린 케이스야. 처음엔 “이 사람은 나를 이해해”였는데, 지금은 “왜 나랑 똑같이 굴어”가 됐지. 끌림과 짜증의 재료가 같아서 그래.');
       } else {
-        first.push('첫인상은 별로였을 확률이 높아. 근데 자꾸 신경 쓰였지? 상극의 끌림은 그렇게 시작해. 싫은데 눈이 가는 게 제일 오래 가.');
+        first.push('첫인상은 별로였을 확률이 높아. 근데 자꾸 신경 쓰였지? 상극의 끌림은 그렇게 시작해. 싫은데 눈이 가는 게 제일 오래 가거든.');
       }
-      if (fA.dowa || fB.dowa) {
-        const D = fA.dowa ? A.name : B.name;
-        first.push(`${D}는 도화가 있어서 첫 만남부터 눈에 띄었을 거야. 그게 매력인 건 맞아. 근데 그 매력은 너한테만 작동하는 게 아니야. ${D} 주변엔 늘 누가 있어. 그게 이 관계의 첫 번째 불안이야.`);
+      if (fA.dowa) {
+        first.push('그리고 너한테 도화가 있어서 쟤가 처음에 네한테 꽂힌 거야. 그게 매력인 건 맞는데, 그 매력은 쟤한테만 작동하는 게 아니잖아. 네 주변엔 늘 누가 있어. 그게 쟤의 첫 번째 불안이고.');
+      } else if (fB.dowa) {
+        first.push('쟤한테 도화가 있어서 첫 만남부터 눈에 띄었을 거야. 그게 매력인 건 맞는데, 그 매력은 너한테만 작동하는 게 아니잖아. 쟤 주변엔 늘 누가 있어. 그게 네 첫 번째 불안이고.');
       } else if (zhiKey === 'yukhap') {
-        first.push('첫 스킨십, 첫 눈맞춤에서 “이 사람이다” 느꼈을 거야. 몸이 먼저 반응하는 사이는 말로 설명이 안 돼. 이건 무기야. 근데 그걸로 다 해결하려고 하면 안 돼.');
+        first.push('첫 스킨십, 첫 눈맞춤에서 “이 사람이다” 싶었을 거야. 몸이 먼저 반응하는 사이는 말로 설명이 안 돼. 이건 무기야. 근데 그걸로 모든 걸 해결하려고 하면 안 돼.');
       } else if (zhiKey === 'chung') {
-        first.push('첫 만남부터 뭔가 어긋났지. 시간, 장소, 말투. 근데 그 어긋남이 자극이었어. 그래서 계속 신경 쓰였고.');
+        first.push('첫 만남부터 뭔가 어긋났지. 시간도, 장소도, 말투도. 근데 그 어긋남이 자극이었어. 그래서 계속 신경 쓰였던 거야.');
       }
-      if (fA.yeokma || fB.yeokma) {
-        const Y2 = fA.yeokma ? A.name : B.name;
-        first.push(`${Y2}는 역마가 있어서 한자리에 오래 못 있어. 그 기질은 연애에서 “연락 텀”으로 나와.`);
-      }
-      first.push('설렘은 보통 6개월에서 1년이면 식어. 그때 뭐가 남는지가 진짜야. 지금은 그 시기를 준비해.');
+      first.push('설렘은 보통 6개월에서 1년이면 식어. 그때 뭐가 남는지가 진짜야. 지금부터 그 시기를 준비해 두면 덜 아파.');
 
-      /* CH.4 — 싸움 + 바람 + 집착 */
       const fight = [];
-      if (zhiKey === 'chung') fight.push('싸우면 결론 없이 시간만 가. 둘 다 이기려고 해서 마지막엔 늘 “그래서 네가 뭘 잘못했는데”로 끝나. 싸움을 이기려 하지 말고 30분 쉬어. 그게 답이야.');
-      else if (zhiKey === 'hyeong') fight.push('싸우면 말로 찌르고 다음 날 아무 일 없던 척. 이게 제일 오래 상처 남겨. 사과는 “미안” 한마디면 돼. 변명 붙이면 사과가 아니야.');
-      else if (zhiKey === 'hae') fight.push('싸운 척 안 하고 쌓아뒀다가 한 번에 터뜨려. 그때 나오는 말은 되돌릴 수 없어. 화나면 그날 말해. 하루만 넘겨도 말이 달라져.');
-      else if (zhiKey === 'yukhap') fight.push('싸워도 금방 붙어. 근데 그게 해결이 아니라 덮는 거야. 덮은 게 세 번 쌓이면 한 번에 온다. 그때는 붙는 걸로도 안 풀려.');
-      else if (zhiKey === 'same') fight.push('둘 다 삐지면 먼저 연락을 안 해. 그래서 늘 누가 먼저 지는지 싸워. 규칙 하나 정해. “24시간 안에 먼저 연락하는 쪽이 이기는 거.”');
-      else fight.push('싸우면 각자 방에 들어가. 화해를 안 해. 그게 습관이 되면 조용히 끝나. 조용한 이별이 제일 무서운 거야.');
+      if (zhiKey === 'chung') fight.push('너랑 쟤가 싸우면 결론 없이 시간만 가. 둘 다 이기려고 해서 마지막엔 늘 “그래서 네가 뭘 잘못했는데”로 끝나거든. 싸움을 이기려 하지 말고 30분은 쉬어.');
+      else if (zhiKey === 'hyeong') fight.push('싸우면 말로 찌르고 다음 날 아무 일 없던 척해. 이게 제일 오래 상처로 남아. 사과는 “미안” 한마디면 되는데, 변명을 붙이면 그건 사과가 아니야.');
+      else if (zhiKey === 'hae') fight.push('싸운 척 안 하고 쌓아뒀다가 한 번에 터뜨려. 그때 나오는 말은 되돌릴 수가 없어. 화나면 그날 바로 말해.');
+      else if (zhiKey === 'yukhap') fight.push('싸워도 금방 붙어. 근데 그게 해결이 아니라 덮는 거야. 덮은 게 세 번쯤 쌓이면 한 번에 오니까 조심해.');
+      else if (zhiKey === 'same') fight.push('둘 다 삐지면 먼저 연락을 안 해. 그래서 늘 누가 먼저 지는지로 싸워. “24시간 안에 먼저 연락하는 쪽이 이기는 거”로 정해 두면 편해져.');
+      else fight.push('싸우면 각자 방에 들어가서 화해를 안 해. 그게 습관이 되면 조용히 끝나. 조용한 이별이 제일 무서운 거야.');
 
-      fight.push(cheatSpice(A, fA, rA));
-      fight.push(cheatSpice(B, fB, rB));
-      fight.push(`바람 위험도는 ${A.name} <em>${rA.cheat}%</em>, ${B.name} <em>${rB.cheat}%</em>. 높은 쪽은 ${Acheat.name}${josa(Acheat.name, '이야', '야')}. 이 사람 폰을 뒤지면 네가 더 아플 거야. 뒤지지 말고, 대신 ${Bcheat.name}가 먼저 선을 그어. 밤 연락, 술자리, 이성 친구 — 이 셋은 서로 공개해.`);
+      fight.push(`바람 위험도는 너 <em>${rA.cheat}%</em>, ${B.name} <em>${rB.cheat}%</em>야. ${rA.cheat >= rB.cheat ? '높은 쪽이 너니까 네가 먼저 선을 그어' : `높은 쪽이 ${B.name}니까 쟤 폰을 뒤지면 네가 더 아플 거야`}. 밤 연락, 술자리, 이성 친구, 이 셋은 서로 공개해. 감시가 아니라 신뢰의 값이야.`);
 
-      const clingCand = rA.cling >= rB.cling ? [A, fA, rA] : [B, fB, rB];
-      const [CP, cf, cr] = clingCand;
-      if (cf.heavy.includes('토') || hasHyeong) {
-        fight.push(`집착은 ${CP.name} 쪽이 심해. 확인 안 하면 불안해서 못 견뎌. 폰 몰래 보다가 깨질 조합이야. 한 번 보면 끝이야. 상대는 영원히 의심받는 사람이 돼.`);
-      } else if (cf.heavy.includes('수')) {
-        fight.push(`${CP.name}는 티 안 내고 혼자 상상해. 답장이 늦으면 시나리오를 써. 그걸로 혼자 화내고 혼자 정리해. 상대는 이유도 모르고 차여.`);
+      const clingIsMe = rA.cling >= rB.cling;
+      const cf2 = clingIsMe ? fA : fB;
+      const cr = clingIsMe ? rA : rB;
+      if (cf2.heavy.includes('토') || hasHyeong) {
+        fight.push(`집착은 ${clingIsMe ? '너' : '쟤'} 쪽이 심해. 확인을 안 하면 불안해서 못 견디거든. 폰 몰래 보다가 깨질 조합이야. 한 번 보면 끝이야.`);
+      } else if (cf2.heavy.includes('수')) {
+        fight.push(`${clingIsMe ? '너는' : '쟤는'} 티 안 내고 혼자 상상해. 답장이 늦으면 머릿속으로 시나리오를 쓰고, 그걸로 혼자 화내고 혼자 정리해.`);
       } else {
-        fight.push(`${CP.name}는 집착이 아니라 서운함으로 삐져. 말 안 하면 상대는 네가 왜 그러는지 평생 몰라.`);
+        fight.push(`${clingIsMe ? '너는' : '쟤는'} 집착이 아니라 서운함으로 삐져. 말을 안 하니까 상대는 왜 그러는지 평생 모를 거야.`);
       }
-      fight.push(`집착 위험도 ${CP.name} <em>${cr.cling}%</em>. 이 수치가 70을 넘으면 “어디야” 대신 “보고 싶어”라고 해. 같은 뜻인데 결과가 완전히 달라.`);
+      fight.push(`집착 위험도는 ${clingIsMe ? '너' : B.name} <em>${cr.cling}%</em>야. 70을 넘으면 “어디야” 대신 “보고 싶어”라고 해 봐. 뜻은 같은데 결과가 완전히 달라져.`);
       fight.push(bedPair(A, fA, B, fB, an));
-      const coreA = goodCore(A, fA).core, coreB = goodCore(B, fB, 1).core;
-      const cA2 = coreA === coreB ? goodCore(A, fA, 1).core : coreA;
-      const cB2 = coreA === coreB ? goodCore(B, fB, 0).core : coreB;
-      fight.push(`좋은 말로 마무리할게. 이 조합은 ${A.name}의 ${cA2}${josa(cA2, '과', '와')} ${B.name}의 ${cB2}${josa(cB2, '이', '가')} 만난 거야. 서로한테 없는 걸 갖고 있어서, 잘만 쓰면 진짜 오래 가.`);
 
-      /* CH.5 — 오래 가는 비결 */
       const keep = [];
       const lackA = A.saju.lacking.length ? A.saju.lacking.join('·') : A.saju.weakest;
       const lackB = B.saju.lacking.length ? B.saju.lacking.join('·') : B.saju.weakest;
-      keep.push(`${J(A.name, '은', '는')} ${J(lackA, '이', '가')} 모자라고, ${J(B.name, '은', '는')} ${J(lackB, '이', '가')} 모자라. 서로 그걸 채워주는 게 이 관계의 무기야. 같이 있으면 이상하게 안정되는 날이 있잖아. 그게 이거야.`);
-      if (an.comp >= 60) keep.push(`오행 보완도 ${an.comp}%. 서로 없는 걸 갖고 있어. 그래서 오래 같이 있으면 둘 다 조금씩 나아져. 이런 궁합은 흔하지 않아.`);
-      else keep.push(`오행 겹침이 ${an.overlap}%야. 비슷한 것끼리 모인 사이. 편하지만 같이 망하는 길도 빨라. 한 명이 흔들리면 다른 명도 같이 가라앉아.`);
+      keep.push(`너는 ${J(lackA, '이', '가')} 모자라고, 쟤는 ${J(lackB, '이', '가')} 모자라. 서로 그걸 채워주는 게 이 관계의 무기야. 같이 있으면 이상하게 안정되는 날이 있잖아. 그게 바로 이거야.`);
+      if (an.comp >= 60) keep.push(`오행 보완도 ${an.comp}%로 높은 편이야. 서로 없는 걸 갖고 있으니까 오래 같이 있으면 둘 다 조금씩 나아져. 이런 궁합은 흔하지 않아.`);
+      else keep.push(`오행 겹침이 ${an.overlap}%로 높아. 비슷한 것끼리 모인 사이라 편한데, 같이 망하는 길도 그만큼 빨라.`);
       if (rA.cheat >= 45 || rB.cheat >= 45) {
-        keep.push(`근데 솔직히 말할게. 이 조합은 놔두면 ${Acheat.name} 쪽에서 한 번 사고 나. 사랑이 식어서가 아니라 심심해서야. 그래서 둘이 규칙을 정해야 해. 감시가 아니라 신뢰의 값이야.`);
+        keep.push(`근데 솔직히 말할게. 이 조합은 놔두면 ${rA.cheat >= rB.cheat ? '너' : B.name} 쪽에서 한 번 사고가 나. 사랑이 식어서가 아니라 심심해서 그러는 거야. 그래서 둘이 규칙을 정해 둬야 해.`);
       } else {
-        keep.push('이 조합은 사고 칠 구멍이 없어. 그래서 더 위험한 게 무관심이야. 싸우지도 않으면서 조용히 남이 되는 거. 한 달에 한 번은 “우리 요즘 어때” 물어.');
+        keep.push('이 조합은 사고 칠 구멍이 없어. 그래서 더 위험한 게 무관심이야. 싸우지도 않으면서 조용히 남이 되는 거.');
       }
       keep.push(an.score >= 72
-        ? '비결은 하나야. “고마워”를 아끼지 마. 이 궁합은 사랑이 아니라 습관으로 무너져. 당연해지는 순간부터 식는 거야.'
+        ? '비결은 하나야. “고마워”를 아끼지 마. 이 궁합은 사랑이 아니라 습관으로 무너지거든. 당연해지는 순간부터 식는 거야.'
         : '비결은 규칙이야. 싸울 때 나가는 말 한 개, 연락 텀 하루. 딱 두 개만 정해. 사랑은 그 위에서 자라.');
       keep.push(an.score < 58
         ? '한 가지 더. 3개월만 서로 안 보고 지내 봐. 그때 후회하면 진짜고, 편하면 습관이야. 그거 확인하고 결정해도 안 늦어.'
-        : '마지막으로. 이 사람을 네 편으로 만들고 싶으면 약점을 보여줘. 동자가 봤을 때 이 궁합은 완벽한 척하는 순간부터 어긋나.');
+        : '마지막으로, 쟤를 네 편으로 만들고 싶으면 약점을 보여줘. 이 궁합은 완벽한 척하는 순간부터 어긋나거든.');
 
       ch3 = first; ch4 = fight; ch5 = keep;
     }
@@ -1720,22 +1663,44 @@
     };
   }
 
-
-
   /* ---------------- 연애·재회 메뉴 팩폭 (성별·오행 기반) ---------------- */
   function loveSpiceFor(saju, gender, name) {
     const P = { name, gender, saju };
     const f = personFlags(P);
     const r = riskFor(P, f);
-    const spicy = [cheatSpice(P, f, r), slyLine(P, f), bedLine(P, f)];
-    if (f.dowa) spicy.splice(1, 0, '도화가 깔려 있어. 이건 사람을 끄는 힘이지 죄가 아니야. 문제는 네가 그 힘을 “확인”하는 데 쓴다는 거야. 좋아하는 사람이 생기면 다른 사람이 쳐다보는지부터 봐.');
+    const cute = gender === 'm' ? '오빠' : '언니';
+    const isM = gender === 'm';
+    const spicy = [];
+
+    if (isM && f.jaeda) {
+      spicy.push(`${cute} 사주에 바람끼가 있어. 재성이 넘친다는 건 여자 기운이 네 주변에 계속 붙는다는 뜻이야. 나쁜 놈이라서가 아니라, 연락 텀이 길어지면 그 사이에 딴생각을 품는 게 이 사주야. “바빠서 못 봤어”가 세 번 나오면 그건 바쁜 게 아니야.`);
+    } else if (!isM && f.gwansal) {
+      spicy.push(`${cute} 사주에 바람끼가 있어. 관살혼잡이라 남자가 두 갈래로 꼬이거든. 한 명 정하고 나머지를 정리 안 하면 결국 네가 양다리나 어장을 걸치는 쪽이 돼. “그냥 친한 오빠”라고 하면서 새벽에 답장하는 거, 상대는 이미 다 알고 있어.`);
+    } else if (!isM && f.pyeonGwanCnt >= 2) {
+      spicy.push(`편관이 ${f.pyeonGwanCnt}개야. 이 사주는 순한 남자한테 흥미가 없어서, 사납거나 이미 누가 있는 남자한테 끌려. 그게 재미있어서 그런 거야. 근데 그런 남자는 널 안 고를 확률이 높다는 게 문제지.`);
+    } else if (!isM && f.mugwan) {
+      spicy.push(`관성이 하나도 없어. 이건 남자 인연이 없는 게 아니라, 남자를 필요로 하지 않는다는 뜻이야. 그래서 마음이 빨리 식고, 상대한테는 그게 양다리처럼 보여.`);
+    } else if (isM && f.mujae) {
+      spicy.push(`재성이 하나도 없어. 여자한테 무관심한 게 아니라 귀찮아하는 쪽이야. 그래서 만나놓고 어느 날 갑자기 잠수를 타. 그게 바람보다 더 미치는 거야.`);
+    } else if (f.dowa) {
+      spicy.push(`도화가 깔려 있어. 이건 사람을 끄는 힘이지 죄가 아니야. 문제는 네가 그 힘으로 상대를 확인한다는 거야. 좋아하는 사람이 생기면 다른 사람이 쳐다보는지부터 보잖아.`);
+    } else {
+      spicy.push(`바람끼로는 조용한 사주야. 대신 심심하면 마음이 먼저 가. 그게 상대한테는 제일 안 보이는 위험인 거지.`);
+    }
+
+    if (f.yeokma) spicy.push('역마도 있어. 한자리에 오래 못 있고 연락 텀이 길어져. 바쁜 게 아니라 정신이 다른 데 가 있는 건데, 네가 “바빠서”라고 하면 상대는 못 믿어.');
+    if (f.heavy.includes('화')) spicy.push('화가 과다해서 불이 붙으면 앞뒤를 안 봐. 시작은 뜨겁고 끝은 재로 남지. 환승이별은 대개 이 사주에서 나와.');
+    if (f.heavy.includes('수')) spicy.push('물이 많아서 감정을 안 보여주고 속으로 계산해. 그래서 음흉하다는 소리를 들어. 틀린 말은 아니야. 들킬 때쯤엔 이미 네 안에서 정리가 끝나 있거든.');
+    spicy.push(bedMe(P, f));
+
+    const g = goodCore(P, f, 0);
     const warm = [
-      goodLine(P, f, 'lover'),
-      '동자가 마지막으로 할 말은 이거야. 바람끼가 있어도 사람은 바뀌어. 사주는 핵심이 아니라 핑계야. 네가 정하면 되는 거야.'
+      `그래도 ${cute} 장점은 ${g.core}${josa(g.core, '이야', '야')}. ${g.sub} 이 매력이 있으니까 사람이 붙는 거야. 문제는 그걸 확인받는 데만 쓴다는 거지.`,
+      '동자가 마지막으로 할 말은 이거야. 바람끼가 있어도 사람은 정하는 거야. 사주는 핵심이 아니라 핑계야. 네가 정하면 되는 거야.'
     ];
     return { spicy: spicy.slice(0, 5), warm, risk: r };
   }
-  /* ---------------- 궁합 결과 렌더 ---------------- */
+
   function renderCompatResult() {
     const R = state.compat;
     if (!R) return;
@@ -1791,6 +1756,7 @@
     $('#compatDiagnosis').innerHTML = R.dx.map(d => `
       <div class="dx">
         <div class="dx-head">
+          <span class="dx-role ${d.role}">${d.role === 'me' ? '나' : '상대'}</span>
           <strong>${escapeHtml(d.person.name)}</strong>
           <span class="dx-el">${d.person.saju.dayHanja}일주 · ${STEM_EL[d.person.saju.dayHanja[0]]} · ${BRANCH_EL[d.person.saju.dayHanja[1]]}</span>
           <span class="dx-flags">${flagChips(d.flags, R.mode).map(x => `<span>${x}</span>`).join('')}</span>
