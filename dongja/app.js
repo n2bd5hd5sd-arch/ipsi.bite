@@ -1411,7 +1411,7 @@
     const el = (alt !== undefined ? f.heavy[alt] : f.heavy[0]) || STEM_EL[P.saju.dayHanja[0]];
     return GOOD_CORE[el] || GOOD_CORE[STEM_EL[P.saju.dayHanja[0]]];
   }
-  function goodLine(P, f, mode) {
+  function goodLine(P, f, mode, alt) {
     const N = P.name;
     const isM = P.gender === 'm';
     const strengths = [];
@@ -1422,7 +1422,7 @@
     if (f.inHeavy) strengths.push('쉽게 흔들리지 않는 중심');
     if (f.jaeda) strengths.push('돈 버는 감각');
     if (f.gwansal) strengths.push('책임지는 힘');
-    const g = goodCore(P, f);
+    const g = goodCore(P, f, alt);
     const extra = strengths.length ? ` 거기에 ${strengths.slice(0, 2).join(', ')}까지 있으니까, 솔직히 반할 만해.` : '';
     if (mode === 'lover') {
       return `근데 좋은 말도 할게. ${J(N, '은', '는')} ${g.core}${josa(g.core, '이야', '야')}. ${g.sub}${extra} 이 사주는 사람을 오래 붙잡는 힘이 있어. 문제는 그 힘을 ${isM ? '자기 편하게만' : '확인받는 데만'} 쓴다는 거야.`;
@@ -1545,7 +1545,7 @@
       fillTpl(BAND_LINE[mode][an.band], ctx)
     ];
 
-    const dxFor = (P, f) => {
+    const dxFor = (P, f, alt) => {
       const spicy = personSpice(P, f, mode);
       if (f.heavy.includes('수') || f.inHeavy) {
         const sly = slyLine(P, f);
@@ -1555,10 +1555,10 @@
         person: P, flags: f,
         lines: spicy.slice(0, 3),
         bed: mode === 'lover' ? bedLine(P, f) : '',
-        warm: goodLine(P, f, mode)
+        warm: goodLine(P, f, mode, alt)
       };
     };
-    const dx = [dxFor(A, fA), dxFor(B, fB)];
+    const dx = [dxFor(A, fA, 0), dxFor(B, fB, 1)];
 
     let ch3, ch4, ch5, t3, t4, t5;
     if (mode === 'friend') {
