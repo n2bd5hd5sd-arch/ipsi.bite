@@ -87,6 +87,7 @@
         '2월 · ★★★★★ 추합 연락. 오후 2시에서 5시. 그 시간엔 폰 뒤집어 놓지 마.'
       ],
       avoid: ['원서 마감 전날 칸 변경', '친구 따라 지원', '예비번호 보고 포기'],
+      cautionText: '1월 말 발표 직후 · 12월 중순 남 성적표 볼 때',
       strategy: [
         '추합 연락은 오후 2시에서 5시 사이에 몰려. 그 시간엔 폰 뒤집어 놓지 마.',
         '면접은 오전보다 오후가 좋아. 네 사주는 해가 기울 때 말이 트여.',
@@ -151,6 +152,7 @@
         '11~12월 · ★★★★☆ 연말 제안은 진짜야. 받아 두고 비교해.'
       ],
       avoid: ['먼저 연봉 말하기', '스펙만 늘리기', '감정적 사직'],
+      cautionText: '2월 · 11월',
       strategy: [
         '지금 회사에서 인정받기 시작한 그 시점이 이직 타이밍이야. 이상하게 들려도 사실이야.',
         '면접은 화요일 오후가 제일 좋아. 월요일은 네가 말을 너무 많이 해.',
@@ -187,6 +189,7 @@
         '12월 · ★★★★☆ 정리하고 마무리. 다음 해 판이 여기서 갈려.'
       ],
       avoid: ['술 마신 밤 연락', 'SNS 염탐', '먼저 다 주기'],
+      cautionText: '2월 · 8월',
       strategy: [
         '재회 연락은 상대가 먼저 해. 네가 하면 3주 더 늦어져.',
         '그 사람이 술 마신 밤에 오는 연락은 진심이 아니야. 다음 날 아침에 확인해.',
@@ -367,16 +370,34 @@ GIST|금|광주|국립 과기원
     const dom = saju.dominant;
     const dayEl = STEM_EL[saju.dayHanja[0]];
     const lack = saju.lacking;
+    const BIG = ['서울대', '연세대', '고려대', '성균관대', '한양대', '이화여대', '서강대', '중앙대', '경희대', '한국외대', 'KAIST', 'POSTECH', '한국예술종합학교', '부산대', '경북대'];
     const scored = UNIS.map(u => {
       let s = 0;
       if (u.el === dom) s += 3.2;
       if (u.el === dayEl) s += 2;
       if (lack.includes(u.el)) s += 2;
+      if (BIG.includes(u.name)) s += 1.1;
       s += rng() * 1.6;
       return { ...u, s };
     }).sort((a, b) => b.s - a.s);
 
-    const picks = scored.slice(0, 3).map((u, i) => {
+    // 같은 유형(교대·과기원 등)만 셋 나오지 않게, 지역도 최대한 분산
+    const chosen = [];
+    const usedType = new Set(), usedRegion = new Set();
+    for (const u of scored) {
+      const tg = u.type.replace('사립 ', '').replace('국립 ', '');
+      const rg = u.region.split(' ')[0];
+      if (usedType.has(tg)) continue;
+      if (usedRegion.has(rg) && chosen.length < 2) continue;
+      chosen.push(u); usedType.add(tg); usedRegion.add(rg);
+      if (chosen.length === 3) break;
+    }
+    for (const u of scored) {
+      if (chosen.length >= 3) break;
+      if (!chosen.includes(u)) chosen.push(u);
+    }
+
+    const picks = chosen.slice(0, 3).map((u, i) => {
       let why;
       const typeNote = TYPE_NOTE[u.type] ? ' ' + TYPE_NOTE[u.type] : '';
       if (u.el === dom) {
@@ -637,6 +658,7 @@ GIST|금|광주|국립 과기원
 
     return {
       menu, name, gender, saju, keywords, birth, time,
+      cautionText: M.cautionText || null,
       paras,
       months,
       caution,
@@ -688,7 +710,7 @@ GIST|금|광주|국립 과기원
     $('#lock3Title').textContent = R.ch3Title;
     $('#lock4Title').textContent = R.ch4Title;
     $('#lock3').innerHTML = R.months.map(m => `<p>${m}</p>`).join('');
-    $('#lock4').innerHTML = `<p>조심: ${R.caution}</p><p>귀인: ${R.benefactor}</p><p>피할 것: ${pick(rngFrom(R.name + 'avoid'), R.avoidList)}</p>`;
+    $('#lock4').innerHTML = `<p>조심: ${R.cautionText || R.caution}</p><p>귀인: ${R.benefactor}</p><p>피할 것: ${pick(rngFrom(R.name + 'avoid'), R.avoidList)}</p>`;
     $('#lock5Title').textContent = R.lock5Title;
     $('#lock5').innerHTML = R.strategy.map(s => `<p>· ${s}</p>`).join('');
 
